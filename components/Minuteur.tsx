@@ -3,34 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { formaterChrono } from "@/lib/minuteur";
 import { IconeSablier } from "./Icones";
+import { jouer, preparerAudio } from "@/lib/sons";
 
 type Statut = "arret" | "en-cours" | "pause" | "termine";
 
 type Props = { minutes: number; etape: number };
-
-/** Bip court répété, généré avec la Web Audio API (aucun fichier son). */
-function sonner(ctx: AudioContext) {
-  const debut = ctx.currentTime;
-  for (let i = 0; i < 6; i++) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = i % 2 ? 660 : 880;
-    gain.gain.setValueAtTime(0.0001, debut + i * 0.35);
-    gain.gain.exponentialRampToValueAtTime(0.4, debut + i * 0.35 + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, debut + i * 0.35 + 0.3);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(debut + i * 0.35);
-    osc.stop(debut + i * 0.35 + 0.32);
-  }
-}
 
 export default function Minuteur({ minutes, etape }: Props) {
   const total = minutes * 60;
   const [statut, setStatut] = useState<Statut>("arret");
   const [restant, setRestant] = useState(total);
   const fin = useRef<number>(0);
-  const audio = useRef<AudioContext | null>(null);
 
   useEffect(() => {
     if (statut !== "en-cours") return;
@@ -39,7 +22,8 @@ export default function Minuteur({ minutes, etape }: Props) {
       if (r <= 0) {
         setRestant(0);
         setStatut("termine");
-        if (audio.current) sonner(audio.current);
+        // L'alarme sonne même si les bruitages sont coupés : c'est une fonction utile.
+        jouer("alarme", { forcer: true });
         navigator.vibrate?.([400, 200, 400, 200, 400]);
       } else {
         setRestant(r);
@@ -51,11 +35,8 @@ export default function Minuteur({ minutes, etape }: Props) {
   }, [statut]);
 
   const lancer = (depuis: number) => {
-    // L'AudioContext doit être créé lors d'un geste de l'utilisateur.
-    if (!audio.current && typeof window !== "undefined" && "AudioContext" in window) {
-      audio.current = new AudioContext();
-    }
-    audio.current?.resume().catch(() => {});
+    preparerAudio();
+    jouer("plus");
     fin.current = Date.now() + depuis * 1000;
     setStatut("en-cours");
   };
@@ -86,7 +67,7 @@ export default function Minuteur({ minutes, etape }: Props) {
     return (
       <div
         role="alert"
-        className="alerte-minuteur flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 font-bold text-brun"
+        className="alerte-minuteur secousse flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 font-bold text-brun"
       >
         <span>⏰ Temps écoulé pour l&apos;étape {etape} !</span>
         <button type="button" onClick={arreter} className={`${btn} bg-brun text-white`}>

@@ -1,15 +1,20 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { bulle, confettis, etincelles, explosionFinale } from "@/lib/effets";
+import { enregistrerReussite } from "@/lib/reussites";
 import type { Recette } from "@/lib/schema";
+import { jouer, vibrer } from "@/lib/sons";
 import { useEtatRecette } from "@/lib/useEtatRecette";
 import { useWakeLock } from "@/lib/useWakeLock";
+import BoutonSon from "./BoutonSon";
+import Celebration from "./Celebration";
 import ListeEtapes from "./ListeEtapes";
 import ListeIngredients from "./ListeIngredients";
 import SelecteurPortions from "./SelecteurPortions";
 
 type Props = {
-  recette: Pick<Recette, "slug" | "portions" | "ingredients" | "etapes" | "ustensiles">;
+  recette: Pick<Recette, "slug" | "titre" | "portions" | "ingredients" | "etapes" | "ustensiles">;
   /** Contenu affiché sous les étapes (astuces), rendu côté serveur. */
   apresEtapes?: React.ReactNode;
 };
@@ -24,6 +29,10 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
   const cuisine = useWakeLock();
   const [onglet, setOnglet] = useState<Onglet>("ingredients");
   const haut = useRef<HTMLDivElement>(null);
+  const boutonEtapes = useRef<HTMLButtonElement>(null);
+  // Les animations ne se jouent qu'après une action (pas au chargement de la page).
+  const [interagi, setInteragi] = useState(false);
+  const [fete, setFete] = useState<{ minutes: number | null; reussites: number } | null>(null);
 
   const nbEtapes = recette.etapes.length;
   const faites = etat.etapes.length;
@@ -31,11 +40,107 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
   const nbIngredients = recette.ingredients.length;
 
   const ouvrir = (o: Onglet) => {
+    if (o !== onglet) jouer("onglet");
     setOnglet(o);
     // Revient en haut de la section si on l'a dépassée.
     const el = haut.current;
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
   };
+
+  const surIngredient = (i: number, cible: Element | null) => {
+    setInteragi(true);
+    const dejaCoche = etat.ingredients.includes(i);
+    basculerIngredient(i);
+    if (dejaCoche) {
+      jouer("decoche");
+      return;
+    }
+    const n = etat.ingredients.length + 1;
+    jouer("coche", { niveau: n });
+    vibrer(8);
+    etincelles(cible, 10);
+    if (n === nbIngredients) {
+      // Tous les ingrédients sont prêts : petite fête et bouton mis en avant.
+      setTimeout(() => {
+        jouer("pret");
+        vibrer([10, 40, 10]);
+        bulle(cible, "Tout est prêt ! 👌");
+        const b = boutonEtapes.current?.getBoundingClientRect();
+        confettis({
+          x: b && b.width ? b.left + b.width / 2 : window.innerWidth / 2,
+          y: b && b.width ? b.top : window.innerHeight * 0.4,
+          nombre: 45,
+          vitesse: 12,
+        });
+      }, 160);
+    }
+  };
+
+  const terminer = () => {
+    const reussites = enregistrerReussite(recette.slug);
+    const minutes = etat.debut ? Math.round((Date.now() - etat.debut) / 60000) : null;
+    setTimeout(() => {
+      explosionFinale();
+      jouer("victoire");
+      vibrer([30, 60, 30, 60, 160]);
+      setFete({ minutes, reussites });
+    }, 380);
+  };
+
+  const surEtape = (i: number, cible: Element | null) => {
+    setInteragi(true);
+    const dejaFaite = etat.etapes.includes(i);
+    basculerEtape(i);
+    if (dejaFaite) {
+      jouer("decoche");
+      return;
+    }
+    const n = etat.etapes.length + 1;
+    jouer("etape", { niveau: n - 1 });
+    vibrer(15);
+    etincelles(cible, 18);
+    if (n === nbEtapes) {
+      terminer();
+      return;
+    }
+    bulle(cible);
+    // Fait défiler doucement jusqu'à l'étape suivante si elle est hors de vue.
+    const suivante = recette.etapes.findIndex((_, k) => k !== i && !etat.etapes.includes(k));
+    setTimeout(() => {
+      const carte = document.querySelectorAll("#panneau-etapes .carte-etape")[suivante];
+      const r = carte?.getBoundingClientRect();
+      if (r && r.bottom > window.innerHeight * 0.85) {
+        carte.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 450);
+  };
+
+  const toutRecommencer = () => {
+    jouer("recommencer");
+    recommencer();
+    setFete(null);
+    setOnglet("ingredients");
+  };
+
+  const changerPortions = (n: number) => {
+    jouer(n > etat.portions ? "plus" : "moins");
+    setPortions(n);
+  };
+
+  const basculerCuisine = () => {
+    if (!cuisine.actif) jouer("cuisine");
+    cuisine.basculer();
+  };
+
+  const toutPret = etat.ingredients.length === nbIngredients;
+  const message =
+    faites === nbEtapes
+      ? "🎉 Bon appétit !"
+      : faites === nbEtapes - 1
+        ? "Dernière étape ! 💪"
+        : faites === 0
+          ? `${nbEtapes} étapes, c'est parti !`
+          : `${faites} / ${nbEtapes} étapes faites`;
 
   const btn =
     "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition";
@@ -50,12 +155,14 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
   ];
 
   return (
-    <div className={cuisine.actif ? "mode-cuisine" : undefined}>
+    <div
+      className={`${cuisine.actif ? "mode-cuisine" : ""} ${interagi ? "animations-actives" : ""}`}
+    >
       <div className="no-print mb-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
           aria-pressed={cuisine.actif}
-          onClick={cuisine.basculer}
+          onClick={basculerCuisine}
           className={`${btn} ${
             cuisine.actif ? "bg-brun text-jaune" : "bg-orange-fonce text-white hover:bg-brun"
           }`}
@@ -71,10 +178,11 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
           <span aria-hidden="true">🖨️</span>
           <span className="max-sm:sr-only">Imprimer</span>
         </button>
+        <BoutonSon className={`${btn} bg-white px-3 text-lg ring-1 ring-sable hover:ring-orange`} />
         {(faites > 0 || etat.ingredients.length > 0 || etat.portions !== recette.portions) && (
           <button
             type="button"
-            onClick={recommencer}
+            onClick={toutRecommencer}
             className={`${btn} text-orange-fonce underline-offset-4 hover:underline`}
           >
             <span aria-hidden="true">↺</span>
@@ -136,7 +244,7 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
           aria-valuemax={100}
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-jaune to-orange-vif transition-all duration-500"
+            className="barre-progression h-full rounded-full bg-gradient-to-r from-jaune to-orange-vif transition-all duration-500"
             style={{ width: `${pourcent}%` }}
           />
         </div>
@@ -160,7 +268,7 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
                 Ingrédients
               </h2>
               <div className="no-print">
-                <SelecteurPortions valeur={etat.portions} onChange={setPortions} />
+                <SelecteurPortions valeur={etat.portions} onChange={changerPortions} />
               </div>
               <p className="print-only">Pour {etat.portions} portions</p>
             </div>
@@ -169,7 +277,7 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
               portionsBase={recette.portions}
               portions={etat.portions}
               coches={etat.ingredients}
-              onBasculer={basculerIngredient}
+              onBasculer={surIngredient}
             />
           </section>
 
@@ -190,9 +298,10 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
           </section>
 
           <button
+            ref={boutonEtapes}
             type="button"
             onClick={() => ouvrir("etapes")}
-            className="no-print mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-orange-fonce font-bold text-white shadow-sm hover:bg-brun lg:hidden"
+            className={`no-print mt-4 flex min-h-12 w-full ${toutPret ? "bouton-pret" : ""} items-center justify-center gap-2 rounded-full bg-orange-fonce font-bold text-white shadow-sm hover:bg-brun lg:hidden`}
           >
             C&apos;est prêt, passer aux étapes <span aria-hidden="true">→</span>
           </button>
@@ -210,7 +319,7 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
                 Préparation
               </h2>
               <p className="no-print text-sm font-medium text-brun-doux" aria-live="polite">
-                {faites === nbEtapes ? "🎉 Bon appétit !" : `${faites} / ${nbEtapes} étapes faites`}
+                {message}
               </p>
             </div>
             <div
@@ -218,15 +327,24 @@ export default function RecetteInteractive({ recette, apresEtapes }: Props) {
               className="no-print mb-3 hidden h-1.5 overflow-hidden rounded-full bg-sable/70 lg:block"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-jaune to-orange-vif transition-all duration-500"
+                className="barre-progression h-full rounded-full bg-gradient-to-r from-jaune to-orange-vif transition-all duration-500"
                 style={{ width: `${pourcent}%` }}
               />
             </div>
-            <ListeEtapes etapes={recette.etapes} faites={etat.etapes} onBasculer={basculerEtape} />
+            <ListeEtapes etapes={recette.etapes} faites={etat.etapes} onBasculer={surEtape} />
           </section>
           {apresEtapes}
         </div>
       </div>
+
+      <Celebration
+        ouvert={fete !== null}
+        titre={recette.titre}
+        minutes={fete?.minutes ?? null}
+        reussites={fete?.reussites ?? 1}
+        onFermer={() => setFete(null)}
+        onRecommencer={toutRecommencer}
+      />
     </div>
   );
 }

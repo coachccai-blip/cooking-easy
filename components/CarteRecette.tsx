@@ -2,6 +2,7 @@ import Link from "next/link";
 import { srcPhoto } from "@/lib/chemin";
 import { formaterDuree, tempsTotal } from "@/lib/filtres";
 import type { RecetteResume } from "@/lib/resume";
+import BadgeReussite from "./BadgeReussite";
 import { IconeHorloge, IconePersonnes, IconeToque } from "./Icones";
 
 type Props = { recette: RecetteResume; titreNiveau?: "h2" | "h3" };
@@ -30,13 +31,14 @@ export default function CarteRecette({ recette, titreNiveau = "h2" }: Props) {
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-orange-fonce uppercase">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold tracking-wider text-orange-fonce uppercase">
           {recette.categorie}
           {recette.tags.includes("végétarien") && (
             <span className="rounded-full bg-basilic px-2 py-0.5 text-[0.65rem] tracking-normal text-white normal-case">
               végé
             </span>
           )}
+          <BadgeReussite slug={recette.slug} />
         </p>
         <Titre className="text-lg leading-snug font-bold">
           <Link

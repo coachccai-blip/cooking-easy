@@ -3,13 +3,14 @@
 import type { Etape } from "@/lib/schema";
 import { formaterDuree } from "@/lib/filtres";
 import { photo } from "@/lib/chemin";
-import { IconeCoche, IconeHorloge } from "./Icones";
+import { IconeHorloge } from "./Icones";
 import Minuteur from "./Minuteur";
 
 type Props = {
   etapes: Etape[];
   faites: number[];
-  onBasculer: (index: number) => void;
+  /** `cible` : la pastille numérotée, pour y faire partir les effets. */
+  onBasculer: (index: number, cible: Element | null) => void;
 };
 
 export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
@@ -23,31 +24,44 @@ export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
         return (
           <li
             key={i}
-            className={`carte-etape rounded-2xl p-3 transition sm:p-4 ${
+            className={`carte-etape rounded-2xl p-3 transition duration-300 sm:p-4 ${
               faite
-                ? "bg-white/50"
+                ? "carte-validee bg-white/50"
                 : courante
-                  ? "bg-white shadow-md ring-2 ring-orange"
+                  ? "etape-courante bg-white shadow-md ring-2 ring-orange"
                   : "bg-white shadow-sm ring-1 ring-sable"
             }`}
           >
             <button
               type="button"
               aria-pressed={faite}
-              onClick={() => onBasculer(i)}
+              onClick={(e) => onBasculer(i, e.currentTarget.querySelector(".pastille"))}
               className="flex w-full items-start gap-3 rounded-xl text-left"
             >
               <span
                 aria-hidden="true"
-                className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-titre text-base font-bold transition ${
+                className={`pastille mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-titre text-base font-bold transition ${
                   faite
-                    ? "bg-basilic text-white"
+                    ? "pastille-validee bg-basilic text-white"
                     : courante
                       ? "bg-orange text-brun"
                       : "bg-creme-fonce text-brun"
                 }`}
               >
-                {faite ? <IconeCoche className="h-5 w-5" /> : i + 1}
+                {faite ? (
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+                    <path
+                      d="m5 12.5 4.5 4.5L19 7.5"
+                      stroke="currentColor"
+                      strokeWidth={3.2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="trace-coche"
+                    />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
               </span>
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="sr-only">
@@ -63,8 +77,8 @@ export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
                   </span>
                 )}
                 <span
-                  className={`texte-etape text-lg leading-relaxed ${
-                    faite ? "text-brun-doux line-through decoration-sable" : ""
+                  className={`texte-etape barre-texte text-lg leading-relaxed ${
+                    faite ? "barre text-brun-doux" : ""
                   }`}
                 >
                   {etape.texte}

@@ -7,6 +7,8 @@ export type EtatRecette = {
   portions: number;
   ingredients: number[];
   etapes: number[];
+  /** Horodatage de la première case cochée (pour afficher le temps passé). */
+  debut?: number;
 };
 
 const cle = (slug: string) => `cooking-easy:recette:${slug}`;
@@ -20,6 +22,7 @@ function lire(slug: string): Partial<EtatRecette> | null {
       portions: typeof v.portions === "number" ? bornerPortions(v.portions) : undefined,
       ingredients: Array.isArray(v.ingredients) ? v.ingredients.filter(Number.isInteger) : [],
       etapes: Array.isArray(v.etapes) ? v.etapes.filter(Number.isInteger) : [],
+      debut: typeof v.debut === "number" ? v.debut : undefined,
     };
   } catch {
     return null;
@@ -40,6 +43,7 @@ export function useEtatRecette(slug: string, portionsDefaut: number) {
         portions: sauve.portions ?? portionsDefaut,
         ingredients: sauve.ingredients ?? [],
         etapes: sauve.etapes ?? [],
+        debut: sauve.debut,
       });
     }
     setCharge(true);
@@ -64,11 +68,17 @@ export function useEtatRecette(slug: string, portionsDefaut: number) {
       [],
     ),
     basculerIngredient: useCallback(
-      (i: number) => setEtat((e) => ({ ...e, ingredients: basculer(e.ingredients, i) })),
+      (i: number) =>
+        setEtat((e) => ({
+          ...e,
+          ingredients: basculer(e.ingredients, i),
+          debut: e.debut ?? Date.now(),
+        })),
       [],
     ),
     basculerEtape: useCallback(
-      (i: number) => setEtat((e) => ({ ...e, etapes: basculer(e.etapes, i) })),
+      (i: number) =>
+        setEtat((e) => ({ ...e, etapes: basculer(e.etapes, i), debut: e.debut ?? Date.now() })),
       [],
     ),
     recommencer: useCallback(

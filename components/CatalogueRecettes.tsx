@@ -31,8 +31,8 @@ export default function CatalogueRecettes({ recettes }: { recettes: RecetteResum
 
       {resultats.length > 0 ? (
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-          {resultats.map((r) => (
-            <li key={r.slug}>
+          {resultats.map((r, i) => (
+            <li key={r.slug} className="anim-apparition" style={{ animationDelay: `${i * 60}ms` }}>
               <CarteRecette recette={r} titreNiveau="h3" />
             </li>
           ))}

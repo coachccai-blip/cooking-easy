@@ -9,7 +9,8 @@ type Props = {
   portionsBase: number;
   portions: number;
   coches: number[];
-  onBasculer: (index: number) => void;
+  /** `cible` : la case cliquée, pour y faire partir les étincelles. */
+  onBasculer: (index: number, cible: Element | null) => void;
 };
 
 export default function ListeIngredients({
@@ -34,16 +35,44 @@ export default function ListeIngredients({
                 <li key={index} className="border-b border-sable/70 last:border-0">
                   <label
                     htmlFor={id}
-                    className="flex min-h-11 cursor-pointer items-center gap-3 py-1.5"
+                    className="group flex min-h-11 cursor-pointer items-center gap-3 rounded-lg py-1.5 active:bg-creme-fonce/60"
                   >
                     <input
                       id={id}
                       type="checkbox"
                       checked={coche}
-                      onChange={() => onBasculer(index)}
-                      className="h-6 w-6 shrink-0 cursor-pointer rounded accent-orange-fonce"
+                      onChange={(e) =>
+                        onBasculer(index, e.currentTarget.nextElementSibling ?? e.currentTarget)
+                      }
+                      className="peer sr-only"
                     />
-                    <span className={`flex-1 ${coche ? "text-brun-doux line-through" : ""}`}>
+                    {/* Case dessinée : animation « pop » et coche tracée */}
+                    <span
+                      aria-hidden="true"
+                      className={`case flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition-colors duration-200 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange-vif ${
+                        coche
+                          ? "case-cochee border-basilic bg-basilic"
+                          : "border-sable bg-white group-hover:border-orange"
+                      }`}
+                    >
+                      {coche && (
+                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+                          <path
+                            d="m5 12.5 4.5 4.5L19 7.5"
+                            stroke="white"
+                            strokeWidth={3.2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="trace-coche"
+                          />
+                        </svg>
+                      )}
+                    </span>
+                    <span
+                      className={`barre-texte flex-1 transition-colors duration-300 ${
+                        coche ? "barre text-brun-doux" : ""
+                      }`}
+                    >
                       {aff.quantite ? (
                         <>
                           <strong className="font-semibold">{aff.quantite}</strong> {aff.nom}
@@ -63,8 +92,8 @@ export default function ListeIngredients({
                         height={44}
                         loading="lazy"
                         decoding="async"
-                        className={`no-print h-11 w-11 shrink-0 rounded-full object-cover shadow-sm ring-2 ring-white transition ${
-                          coche ? "opacity-40 grayscale" : ""
+                        className={`no-print h-11 w-11 shrink-0 rounded-full object-cover shadow-sm ring-2 ring-white transition duration-300 ${
+                          coche ? "scale-90 opacity-40 grayscale" : ""
                         }`}
                       />
                     )}

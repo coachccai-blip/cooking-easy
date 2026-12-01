@@ -12,6 +12,16 @@ Site de démo présentant 5 recettes maison simples, expliquées pas à pas : in
 - Impression : version A4 sans en-tête ni boutons (1 à 2 pages).
 - Mémoire locale : portions et cases cochées conservées par recette (localStorage), bouton « Recommencer ».
 
+## Bruitages, animations et gamification
+
+- **Sons** synthétisés en direct (Web Audio, aucun fichier) : « bloop » à chaque ingrédient coché, carillon qui monte d'une note à chaque étape validée, arpège quand tous les ingrédients sont prêts, fanfare de fin, petits sons sur les portions, les onglets et le mode cuisine, alarme en carillon pour les minuteurs. Bouton 🔊/🔇 dans la barre d'outils de la recette (choix mémorisé). L'alarme des minuteurs sonne même en mode muet.
+- **Vibrations** légères sur Android à chaque validation.
+- **Animations** : coche qui se trace, case qui rebondit avec une onde, étincelles et bulles « Bravo ! », texte barré en fondu, étape en cours qui « respire », barre de progression scintillante, défilement automatique vers l'étape suivante, cartes en cascade sur l'accueil.
+- **Fin de recette** : explosion de confettis (canvas maison, sans bibliothèque), fenêtre « Bravo, chef ! » avec trophée, temps passé et nombre de réussites ; badge « 🏆 Réussie » sur la carte de la recette.
+- Respecte le réglage système « réduire les animations ».
+
+Fichiers : `lib/sons.ts`, `lib/effets.ts`, `lib/reussites.ts`, `components/Celebration.tsx`, `components/BoutonSon.tsx`, `components/BadgeReussite.tsx`, animations dans `app/globals.css`.
+
 ## Application installable (PWA)
 
 Le site s'installe comme une application sur iPhone, iPad et Android : icône sur l'écran d'accueil, plein écran, et fonctionnement **hors connexion**.
