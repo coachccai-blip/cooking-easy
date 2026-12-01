@@ -1,0 +1,61 @@
+{
+  "slug": "omelette-aux-herbes",
+  "titre": "Omelette aux fines herbes",
+  "description": "Une omelette baveuse et parfumée, prête en 10 minutes. Le dîner express par excellence.",
+  "categorie": "Plat",
+  "difficulte": "Facile",
+  "cout": "€",
+  "portions": 2,
+  "tempsPreparation": 5,
+  "tempsCuisson": 5,
+  "image": "/images/omelette-aux-herbes.svg",
+  "imageAlt": "Omelette dorée pliée dans une poêle, parsemée de ciboulette et de persil",
+  "couleur": "#FDBA03",
+  "tags": ["rapide", "végétarien"],
+  "ustensiles": ["Poêle antiadhésive 24 cm", "Saladier", "Fouet ou fourchette", "Spatule souple"],
+  "ingredients": [
+    { "groupe": null, "quantite": 4, "unite": null, "nom": "œufs", "nomSingulier": "œuf" },
+    { "groupe": null, "quantite": 10, "unite": "g", "nom": "beurre" },
+    { "groupe": null, "quantite": 2, "unite": "c. à soupe", "nom": "crème fraîche" },
+    { "groupe": null, "quantite": 10, "unite": "g", "nom": "ciboulette" },
+    { "groupe": null, "quantite": 10, "unite": "g", "nom": "persil plat" },
+    { "groupe": null, "quantite": 5, "unite": "g", "nom": "cerfeuil ou estragon" },
+    { "groupe": null, "quantite": null, "unite": null, "nom": "sel" },
+    { "groupe": null, "quantite": null, "unite": null, "nom": "poivre" }
+  ],
+  "etapes": [
+    {
+      "texte": "Rincer, sécher puis ciseler finement la ciboulette, le persil et le cerfeuil.",
+      "dureeMinutes": 2
+    },
+    {
+      "texte": "Casser les œufs dans un saladier, ajouter la crème, le sel et le poivre.",
+      "dureeMinutes": null
+    },
+    {
+      "texte": "Battre à la fourchette juste assez pour mélanger blancs et jaunes, sans faire mousser.",
+      "dureeMinutes": 1
+    },
+    { "texte": "Incorporer les trois quarts des herbes aux œufs battus.", "dureeMinutes": null },
+    {
+      "texte": "Faire fondre le beurre dans la poêle à feu moyen jusqu'à ce qu'il mousse sans colorer.",
+      "dureeMinutes": 1
+    },
+    {
+      "texte": "Verser les œufs et ramener les bords vers le centre avec la spatule, en inclinant la poêle.",
+      "dureeMinutes": 2,
+      "minuteur": true
+    },
+    {
+      "texte": "Quand le dessus est encore légèrement baveux, plier l'omelette en deux et la faire glisser sur l'assiette.",
+      "dureeMinutes": null
+    },
+    { "texte": "Parsemer du reste d'herbes et servir aussitôt.", "dureeMinutes": null }
+  ],
+  "astuces": [
+    "Retirez la poêle du feu quand le centre est encore baveux : l'omelette finit de cuire avec sa propre chaleur.",
+    "Pas de crème ? Une cuillère de lait ou d'eau rend aussi l'omelette plus moelleuse.",
+    "Variante gourmande : ajoutez 40 g de fromage râpé (comté, gruyère) juste avant de plier.",
+    "Les herbes sèches ne remplacent pas bien les fraîches ; préférez alors une poignée de jeunes pousses d'épinard."
+  ]
+}

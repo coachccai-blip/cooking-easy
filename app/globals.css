@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* Palette tirée du logo Cooking Easy */
+@theme {
+  --color-creme: #fff8ec;
+  --color-creme-fonce: #fcebd0;
+  --color-sable: #f3dfc4;
+  --color-orange: #f28a1e;
+  --color-orange-vif: #e2510b;
+  --color-orange-fonce: #c2410c;
+  --color-brun: #3a1406;
+  --color-brun-doux: #6b3418;
+  --color-jaune: #fdba03;
+  --color-jaune-clair: #ffe7a3;
+  --color-rouge: #d93a1f;
+  --color-basilic: #4f6e07;
+
+  --font-titre: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-texte: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-creme);
+    color: var(--color-brun);
+    font-family: var(--font-texte);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-orange-vif);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes clignote {
+  0%,
+  100% {
+    background-color: var(--color-jaune);
+  }
+  50% {
+    background-color: var(--color-rouge);
+    color: white;
+  }
+}
+.alerte-minuteur {
+  animation: clignote 0.8s ease-in-out infinite;
+}
+
+/* Mode cuisine : texte des étapes agrandi */
+.mode-cuisine .texte-etape {
+  font-size: 1.375rem; /* 22 px */
+  line-height: 1.5;
+}
+
+/* Version imprimable : sans en-tête, pied de page ni boutons, sur 1 à 2 pages A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: white !important;
+    color: black;
+    font-size: 10pt;
+  }
+  .no-print,
+  header[role="banner"],
+  footer[role="contentinfo"] {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .recette-hero {
+    display: grid !important;
+    grid-template-columns: 4.5cm 1fr !important;
+    gap: 6mm !important;
+  }
+  .recette-hero > div:first-child {
+    box-shadow: none !important;
+    border-radius: 3mm !important;
+  }
+  .recette-hero h1 {
+    font-size: 20pt !important;
+  }
+  .recette-hero p {
+    font-size: 10pt !important;
+    margin-top: 1mm !important;
+  }
+  .infos-recette {
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 2mm !important;
+    margin: 4mm 0 !important;
+  }
+  .infos-recette > div {
+    padding: 1.5mm 2mm !important;
+  }
+  .infos-recette dd {
+    font-size: 9.5pt !important;
+  }
+  .grille-recette {
+    display: grid !important;
+    grid-template-columns: 36% 1fr !important;
+    gap: 7mm !important;
+  }
+  .grille-recette aside {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .grille-recette aside > section:first-child {
+    padding: 0 !important;
+    background: none !important;
+  }
+  .grille-recette h2 {
+    font-size: 13pt !important;
+    margin-bottom: 2mm !important;
+  }
+  .grille-recette h3 {
+    font-size: 11pt !important;
+  }
+  .grille-recette label {
+    min-height: 0 !important;
+    padding: 0.8mm 0 !important;
+  }
+  .grille-recette input[type="checkbox"] {
+    width: 3.5mm !important;
+    height: 3.5mm !important;
+  }
+  .carte-etape {
+    padding: 1.5mm 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid #ddd !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+  }
+  .carte-etape button > span:first-child {
+    width: 6mm !important;
+    height: 6mm !important;
+    font-size: 9pt !important;
+  }
+  .carte-etape button > span:last-child {
+    padding-top: 0 !important;
+  }
+  .grille-recette ol {
+    gap: 0 !important;
+  }
+  .texte-etape {
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    color: black !important;
+  }
+  .encart-astuces {
+    padding: 3mm !important;
+    font-size: 9.5pt;
+  }
+  .grille-recette > div {
+    gap: 5mm !important;
+  }
+  a {
+    color: black;
+    text-decoration: none;
+  }
+}
+.print-only {
+  display: none;
+}

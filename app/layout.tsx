@@ -1,0 +1,81 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/inter";
+import "./globals.css";
+import { asset } from "@/lib/chemin";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl || "http://localhost:3000"),
+  title: {
+    default: "Cooking Easy — Des recettes simples, expliquées pas à pas",
+    template: "%s · Cooking Easy",
+  },
+  description:
+    "Des recettes maison simples, réalisables sans matériel spécialisé et expliquées pas à pas : ingrédients, étapes, temps et astuces.",
+  applicationName: "Cooking Easy",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f28a1e",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr">
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#contenu"
+          className="focus:bg-brun sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:px-4 focus:py-3 focus:text-white"
+        >
+          Aller au contenu
+        </a>
+        <header role="banner" className="border-sable bg-creme/95 border-b">
+          <nav
+            aria-label="Navigation principale"
+            className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+          >
+            <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl">
+              <img
+                src={asset("/logo-96.webp")}
+                alt=""
+                width={48}
+                height={48}
+                className="h-12 w-12 drop-shadow-sm"
+              />
+              <span className="font-titre text-brun text-xl font-bold">
+                Cooking <span className="text-orange-fonce">Easy</span>
+              </span>
+            </Link>
+            <Link
+              href="/a-propos/"
+              className="text-brun-doux hover:bg-creme-fonce hover:text-brun flex min-h-11 items-center rounded-full px-4 font-medium"
+            >
+              À propos
+            </Link>
+          </nav>
+        </header>
+
+        <div id="contenu" className="flex-1">
+          {children}
+        </div>
+
+        <footer role="contentinfo" className="bg-brun text-creme mt-16">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p>
+              <span className="font-titre text-base font-bold">
+                Cooking <span className="text-jaune">Easy</span>
+              </span>{" "}
+              — des recettes simples, expliquées pas à pas.
+            </p>
+            <p className="text-creme/80">Démo · visuels de remplacement</p>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

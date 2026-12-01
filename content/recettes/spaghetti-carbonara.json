@@ -1,0 +1,75 @@
+{
+  "slug": "spaghetti-carbonara",
+  "titre": "Spaghetti carbonara",
+  "description": "La vraie carbonara : œufs, fromage, poivre et lardons, sans crème. Crémeuse grâce à l'eau de cuisson.",
+  "categorie": "Plat",
+  "difficulte": "Facile",
+  "cout": "€",
+  "portions": 4,
+  "tempsPreparation": 8,
+  "tempsCuisson": 12,
+  "image": "/images/spaghetti-carbonara.svg",
+  "imageAlt": "Assiette de spaghetti nappés d'une sauce crémeuse, avec lardons dorés et poivre noir",
+  "couleur": "#E8B04A",
+  "tags": ["pâtes", "classique", "rapide"],
+  "ustensiles": ["Grande casserole", "Grande poêle", "Saladier", "Râpe", "Pince à pâtes"],
+  "ingredients": [
+    { "groupe": null, "quantite": 400, "unite": "g", "nom": "spaghetti" },
+    { "groupe": null, "quantite": 150, "unite": "g", "nom": "lardons ou guanciale" },
+    {
+      "groupe": null,
+      "quantite": 3,
+      "unite": null,
+      "nom": "jaunes d'œufs",
+      "nomSingulier": "jaune d'œuf"
+    },
+    {
+      "groupe": null,
+      "quantite": 1,
+      "unite": null,
+      "nom": "œufs entiers",
+      "nomSingulier": "œuf entier"
+    },
+    { "groupe": null, "quantite": 60, "unite": "g", "nom": "parmesan ou pecorino râpé" },
+    { "groupe": null, "quantite": null, "unite": null, "nom": "poivre noir du moulin" },
+    { "groupe": null, "quantite": null, "unite": null, "nom": "gros sel pour l'eau des pâtes" }
+  ],
+  "etapes": [
+    {
+      "texte": "Porter une grande casserole d'eau à ébullition, puis la saler au gros sel.",
+      "dureeMinutes": 8
+    },
+    {
+      "texte": "Pendant ce temps, mélanger dans un saladier les jaunes, l'œuf entier, le fromage râpé et beaucoup de poivre.",
+      "dureeMinutes": 3
+    },
+    {
+      "texte": "Faire dorer les lardons à sec dans la poêle à feu moyen, puis couper le feu.",
+      "dureeMinutes": 5
+    },
+    {
+      "texte": "Cuire les spaghetti 1 minute de moins que le temps indiqué sur le paquet.",
+      "dureeMinutes": 9,
+      "minuteur": true
+    },
+    { "texte": "Avant d'égoutter, prélever une louche d'eau de cuisson.", "dureeMinutes": null },
+    {
+      "texte": "Mettre les pâtes égouttées dans la poêle des lardons, hors du feu, et mélanger pour les enrober de gras.",
+      "dureeMinutes": 1
+    },
+    {
+      "texte": "Attendre 1 minute, puis verser le mélange aux œufs en remuant vivement, en ajoutant l'eau de cuisson petit à petit.",
+      "dureeMinutes": 1
+    },
+    {
+      "texte": "Servir dès que la sauce nappe les pâtes, avec un tour de poivre et un peu de fromage.",
+      "dureeMinutes": null
+    }
+  ],
+  "astuces": [
+    "Anti-œufs brouillés : la poêle doit être hors du feu et les pâtes avoir légèrement tiédi avant d'ajouter les œufs.",
+    "L'eau de cuisson, chargée en amidon, lie la sauce : ajoutez-la cuillère par cuillère jusqu'à la texture voulue.",
+    "Version végétarienne : remplacez les lardons par des champignons de Paris poêlés avec une pointe de paprika fumé.",
+    "Se déguste tout de suite : la carbonara ne se réchauffe pas bien."
+  ]
+}

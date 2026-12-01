@@ -1,0 +1,69 @@
+{
+  "slug": "mousse-au-chocolat",
+  "titre": "Mousse au chocolat",
+  "description": "Une mousse aérienne et intense, avec seulement trois ingrédients. À préparer quelques heures à l'avance.",
+  "categorie": "Dessert",
+  "difficulte": "Moyen",
+  "cout": "€",
+  "portions": 6,
+  "tempsPreparation": 15,
+  "tempsCuisson": 5,
+  "tempsRepos": 180,
+  "image": "/images/mousse-au-chocolat.svg",
+  "imageAlt": "Verrines de mousse au chocolat noir décorées de copeaux de chocolat",
+  "couleur": "#5A2410",
+  "tags": ["chocolat", "sans cuisson au four", "à l'avance", "végétarien"],
+  "ustensiles": [
+    "Bol résistant à la chaleur",
+    "Casserole (bain-marie)",
+    "Batteur électrique ou fouet",
+    "Maryse",
+    "6 verrines ou un saladier"
+  ],
+  "ingredients": [
+    { "groupe": null, "quantite": 200, "unite": "g", "nom": "chocolat noir pâtissier (60 à 70 %)" },
+    {
+      "groupe": null,
+      "quantite": 6,
+      "unite": null,
+      "nom": "œufs très frais",
+      "nomSingulier": "œuf très frais"
+    },
+    { "groupe": null, "quantite": 30, "unite": "g", "nom": "sucre" },
+    { "groupe": null, "quantite": 20, "unite": "g", "nom": "beurre" },
+    { "groupe": null, "quantite": 1, "unite": "pincée", "nom": "sel" }
+  ],
+  "etapes": [
+    {
+      "texte": "Casser le chocolat en morceaux et le faire fondre au bain-marie avec le beurre, en remuant doucement.",
+      "dureeMinutes": 5,
+      "minuteur": true
+    },
+    {
+      "texte": "Retirer du feu et laisser tiédir : le chocolat ne doit plus être chaud au toucher.",
+      "dureeMinutes": 5
+    },
+    { "texte": "Séparer les blancs des jaunes dans deux bols bien propres.", "dureeMinutes": 3 },
+    { "texte": "Incorporer les jaunes un à un au chocolat tiède en fouettant.", "dureeMinutes": 1 },
+    {
+      "texte": "Monter les blancs en neige avec la pincée de sel. Quand ils deviennent mousseux, ajouter le sucre en pluie et fouetter jusqu'à obtenir des pics souples.",
+      "dureeMinutes": 4
+    },
+    { "texte": "Mélanger un tiers des blancs au chocolat pour l'assouplir.", "dureeMinutes": null },
+    {
+      "texte": "Incorporer délicatement le reste des blancs à la maryse, en soulevant la masse du fond vers le haut, jusqu'à disparition des traces blanches.",
+      "dureeMinutes": 2
+    },
+    {
+      "texte": "Répartir dans les verrines, couvrir et réserver au réfrigérateur.",
+      "dureeMinutes": 180,
+      "minuteur": true
+    }
+  ],
+  "astuces": [
+    "Les œufs n'étant pas cuits, choisissez-les très frais et gardez la mousse au froid (2 jours maximum).",
+    "Un chocolat trop chaud fait retomber les blancs : patience à l'étape du tiédissement.",
+    "Pour 3 personnes, utilisez 3 œufs : ajustez simplement les portions en haut de la liste.",
+    "Variante : une pointe de zeste d'orange ou de café soluble dans le chocolat fondu."
+  ]
+}

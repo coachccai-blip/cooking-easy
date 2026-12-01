@@ -1,0 +1,125 @@
+{
+  "slug": "poulet-roti-pommes-de-terre",
+  "titre": "Poulet rôti et pommes de terre au four",
+  "description": "Le grand classique du dimanche : un poulet à la peau croustillante et des pommes de terre fondantes, cuits ensemble dans le même plat.",
+  "categorie": "Plat",
+  "difficulte": "Moyen",
+  "cout": "€€",
+  "portions": 4,
+  "tempsPreparation": 15,
+  "tempsCuisson": 60,
+  "tempsRepos": 10,
+  "image": "/images/poulet-roti-pommes-de-terre.svg",
+  "imageAlt": "Poulet rôti doré entouré de pommes de terre grenaille et de branches de thym dans un plat",
+  "couleur": "#C2410C",
+  "tags": ["dimanche", "four", "familial"],
+  "ustensiles": [
+    "Grand plat allant au four",
+    "Couteau d'office",
+    "Pinceau ou cuillère",
+    "Planche à découper"
+  ],
+  "ingredients": [
+    {
+      "groupe": "Pour le poulet",
+      "quantite": 1,
+      "unite": null,
+      "nom": "poulets fermiers (environ 1,5 kg)",
+      "nomSingulier": "poulet fermier (environ 1,5 kg)"
+    },
+    { "groupe": "Pour le poulet", "quantite": 30, "unite": "g", "nom": "beurre mou" },
+    {
+      "groupe": "Pour le poulet",
+      "quantite": 1,
+      "unite": null,
+      "nom": "citrons",
+      "nomSingulier": "citron"
+    },
+    {
+      "groupe": "Pour le poulet",
+      "quantite": 4,
+      "unite": null,
+      "nom": "gousses d'ail",
+      "nomSingulier": "gousse d'ail"
+    },
+    {
+      "groupe": "Pour le poulet",
+      "quantite": 4,
+      "unite": null,
+      "nom": "branches de thym",
+      "nomSingulier": "branche de thym"
+    },
+    { "groupe": "Pour le poulet", "quantite": null, "unite": null, "nom": "sel et poivre" },
+    {
+      "groupe": "Pour les pommes de terre",
+      "quantite": 800,
+      "unite": "g",
+      "nom": "pommes de terre grenaille"
+    },
+    {
+      "groupe": "Pour les pommes de terre",
+      "quantite": 2,
+      "unite": "c. à soupe",
+      "nom": "huile d'olive"
+    },
+    {
+      "groupe": "Pour les pommes de terre",
+      "quantite": 1,
+      "unite": "c. à café",
+      "nom": "fleur de sel"
+    },
+    {
+      "groupe": "Pour les pommes de terre",
+      "quantite": 1,
+      "unite": "c. à café",
+      "nom": "herbes de Provence"
+    }
+  ],
+  "etapes": [
+    {
+      "texte": "Sortir le poulet du réfrigérateur 30 minutes à l'avance. Préchauffer le four à 200 °C (chaleur tournante 180 °C).",
+      "dureeMinutes": null
+    },
+    {
+      "texte": "Laver les pommes de terre et les couper en deux si elles sont grosses. Les mélanger avec l'huile, la fleur de sel et les herbes.",
+      "dureeMinutes": 5
+    },
+    {
+      "texte": "Couper le citron en deux et glisser une moitié, 2 gousses d'ail et 2 branches de thym à l'intérieur du poulet.",
+      "dureeMinutes": 3
+    },
+    {
+      "texte": "Badigeonner tout le poulet de beurre mou, puis saler et poivrer généreusement.",
+      "dureeMinutes": 3
+    },
+    {
+      "texte": "Placer le poulet au centre du plat, les pommes de terre tout autour avec le reste de l'ail et du thym.",
+      "dureeMinutes": 2
+    },
+    {
+      "texte": "Enfourner pour une première cuisson, côté cuisse vers le fond du four.",
+      "dureeMinutes": 30,
+      "minuteur": true
+    },
+    {
+      "texte": "Arroser le poulet avec son jus, retourner les pommes de terre et presser l'autre moitié de citron dessus.",
+      "dureeMinutes": 2
+    },
+    {
+      "texte": "Poursuivre la cuisson jusqu'à ce que le jus qui s'écoule de la cuisse piquée soit clair.",
+      "dureeMinutes": 30,
+      "minuteur": true
+    },
+    {
+      "texte": "Couvrir le poulet d'une feuille d'aluminium et le laisser reposer avant de le découper.",
+      "dureeMinutes": 10,
+      "minuteur": true
+    }
+  ],
+  "astuces": [
+    "Comptez environ 40 minutes de cuisson par kilo de poulet, plus 20 minutes.",
+    "Le repos est essentiel : la chair se détend et reste juteuse à la découpe.",
+    "Une peau bien sèche dore mieux : tamponnez le poulet avec du papier absorbant avant de le beurrer.",
+    "Les restes font d'excellents sandwichs ou une salade le lendemain ; la carcasse peut servir à un bouillon."
+  ]
+}
