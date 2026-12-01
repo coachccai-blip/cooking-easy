@@ -84,7 +84,7 @@ export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
                   height={72}
                   loading="lazy"
                   decoding="async"
-                  className={`no-print ml-auto h-16 w-16 shrink-0 rounded-xl object-cover shadow-sm sm:h-18 sm:w-18 ${
+                  className={`image-etape no-print ml-auto h-14 w-14 shrink-0 rounded-xl object-cover shadow-sm sm:h-18 sm:w-18 ${
                     faite ? "opacity-50 grayscale" : ""
                   }`}
                 />

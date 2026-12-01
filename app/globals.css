@@ -192,3 +192,8 @@
 .print-only {
   display: none;
 }
+
+/* Mode cuisine : priorité au texte, on masque les photos d'étape */
+.mode-cuisine .image-etape {
+  display: none;
+}

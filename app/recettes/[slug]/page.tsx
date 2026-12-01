@@ -8,6 +8,7 @@ import {
   IconeEuro,
   IconeFlamme,
   IconeHorloge,
+  IconeSablier,
   IconeToque,
 } from "@/components/Icones";
 import { srcPhoto, urlAbsolue } from "@/lib/chemin";
@@ -75,16 +76,14 @@ function Info({
   icone: React.ReactNode;
 }) {
   return (
-    <div className="grid shrink-0 grid-cols-[auto_1fr] items-center gap-x-2 rounded-xl bg-white px-3 py-2 leading-tight ring-1 ring-sable">
-      <dt className="contents">
-        <span aria-hidden="true" className="row-span-2 text-orange-fonce">
+    <div className="flex min-w-0 flex-col rounded-xl bg-white px-2.5 py-2 ring-1 ring-sable sm:px-3">
+      <dt className="flex items-center gap-1 text-[0.7rem] font-semibold tracking-wide text-brun-doux uppercase">
+        <span aria-hidden="true" className="text-orange-fonce">
           {icone}
         </span>
-        <span className="text-[0.7rem] font-semibold tracking-wide text-brun-doux uppercase">
-          {libelle}
-        </span>
+        {libelle}
       </dt>
-      <dd className="col-start-2 text-sm font-bold">{valeur}</dd>
+      <dd className="mt-0.5 text-sm font-bold">{valeur}</dd>
     </div>
   );
 }
@@ -144,16 +143,9 @@ export default async function PageRecette({ params }: Params) {
             </p>
           </div>
         </header>
-        <p className="mt-3 line-clamp-2 leading-relaxed text-brun-doux sm:hidden">
-          {recette.description}
-        </p>
+        <p className="mt-3 leading-relaxed text-brun-doux sm:hidden">{recette.description}</p>
 
-        <dl className="infos-recette -mx-4 my-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
-          <Info
-            icone={<IconeHorloge />}
-            libelle="Total"
-            valeur={`${formaterDuree(total)}${recette.tempsRepos ? ` + ${formaterDuree(recette.tempsRepos)} repos` : ""}`}
-          />
+        <dl className="infos-recette my-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           <Info
             icone={<IconeCouteau />}
             libelle="Prép."
@@ -164,6 +156,14 @@ export default async function PageRecette({ params }: Params) {
             libelle="Cuisson"
             valeur={formaterDuree(recette.tempsCuisson)}
           />
+          {recette.tempsRepos ? (
+            <Info
+              icone={<IconeSablier />}
+              libelle="Repos"
+              valeur={formaterDuree(recette.tempsRepos)}
+            />
+          ) : null}
+          <Info icone={<IconeHorloge />} libelle="Total" valeur={formaterDuree(total)} />
           <Info icone={<IconeToque />} libelle="Niveau" valeur={recette.difficulte} />
           <Info icone={<IconeEuro />} libelle="Coût" valeur={recette.cout} />
         </dl>

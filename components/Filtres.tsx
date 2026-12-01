@@ -28,7 +28,7 @@ function Puce({
       type="button"
       aria-pressed={actif}
       onClick={onClick}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap transition ${
+      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold whitespace-nowrap transition sm:px-3.5 ${
         actif
           ? "border-brun bg-brun text-white"
           : "border-sable bg-white text-brun hover:border-orange"
@@ -65,8 +65,8 @@ export default function Filtres({ criteres, onChange, onReinitialiser }: Props) 
         />
       </div>
 
-      {/* Une seule ligne qui défile horizontalement sur mobile */}
-      <div className="-mx-4 flex snap-x [scrollbar-width:none] items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+      {/* Catégories puis durées ; tout tient à l'écran, sans défilement horizontal */}
+      <div className="flex flex-wrap items-center gap-2">
         <fieldset className="contents">
           <legend className="sr-only">Catégorie</legend>
           {CATEGORIES.map((c) => (
@@ -82,7 +82,7 @@ export default function Filtres({ criteres, onChange, onReinitialiser }: Props) 
             </Puce>
           ))}
         </fieldset>
-        <span aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-sable" />
+        <span aria-hidden="true" className="mx-1 hidden h-6 w-px shrink-0 bg-sable sm:block" />
         <fieldset className="contents">
           <legend className="sr-only">Durée</legend>
           {FILTRES_DUREE.map((d) => (
@@ -91,7 +91,10 @@ export default function Filtres({ criteres, onChange, onReinitialiser }: Props) 
               actif={criteres.durees.includes(d.id)}
               onClick={() => onChange({ ...criteres, durees: basculer(criteres.durees, d.id) })}
             >
-              {d.libelle}
+              <span aria-hidden="true" className="sm:hidden">
+                {d.court}
+              </span>
+              <span className="max-sm:sr-only">{d.libelle}</span>
             </Puce>
           ))}
         </fieldset>

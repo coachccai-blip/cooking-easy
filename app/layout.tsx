@@ -37,9 +37,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header role="banner" className="border-b border-sable bg-creme/95">
           <nav
             aria-label="Navigation principale"
-            className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6"
+            className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:px-6"
           >
-            <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl">
+            <Link
+              href="/"
+              className="flex min-h-11 items-center gap-2.5 rounded-xl whitespace-nowrap"
+            >
               <img
                 src={asset("/logo-96.webp")}
                 alt=""
@@ -47,13 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 height={40}
                 className="h-10 w-10 drop-shadow-sm"
               />
-              <span className="font-titre text-xl font-bold text-brun">
+              <span className="font-titre text-lg font-bold text-brun min-[360px]:text-xl">
                 Cooking <span className="text-orange-fonce">Easy</span>
               </span>
             </Link>
             <Link
               href="/a-propos/"
-              className="flex min-h-11 items-center rounded-full px-4 font-medium text-brun-doux hover:bg-creme-fonce hover:text-brun"
+              className="flex min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap text-brun-doux hover:bg-creme-fonce hover:text-brun sm:px-4"
             >
               À propos
             </Link>

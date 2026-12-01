@@ -14,7 +14,7 @@ export default function CatalogueRecettes({ recettes }: { recettes: RecetteResum
   return (
     <section aria-labelledby="titre-recettes">
       {/* Barre de recherche et filtres collée en haut pendant le défilement */}
-      <div className="sticky top-0 z-20 -mx-4 bg-creme/95 px-4 pt-3 pb-2 backdrop-blur supports-[backdrop-filter]:bg-creme/80 sm:-mx-6 sm:px-6">
+      <div className="z-20 -mx-4 bg-creme/95 px-4 pt-3 pb-2 backdrop-blur supports-[backdrop-filter]:bg-creme/80 sm:-mx-6 sm:px-6 md:sticky md:top-0">
         <Filtres criteres={criteres} onChange={setCriteres} onReinitialiser={reinitialiser} />
       </div>
 

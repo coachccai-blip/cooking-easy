@@ -2,10 +2,10 @@ import type { Categorie, Recette } from "./schema";
 
 export type FiltreDuree = "moins-30" | "30-60" | "plus-60";
 
-export const FILTRES_DUREE: { id: FiltreDuree; libelle: string }[] = [
-  { id: "moins-30", libelle: "Moins de 30 min" },
-  { id: "30-60", libelle: "30 à 60 min" },
-  { id: "plus-60", libelle: "Plus d'1 h" },
+export const FILTRES_DUREE: { id: FiltreDuree; libelle: string; court: string }[] = [
+  { id: "moins-30", libelle: "Moins de 30 min", court: "< 30 min" },
+  { id: "30-60", libelle: "30 à 60 min", court: "30-60 min" },
+  { id: "plus-60", libelle: "Plus d'1 h", court: "> 1 h" },
 ];
 
 export type CriteresFiltre = {
