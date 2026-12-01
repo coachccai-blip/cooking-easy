@@ -33,13 +33,13 @@ export default function APropos() {
           Ajustez le nombre de portions et toutes les quantités se recalculent. Vos cases cochées
           restent enregistrées dans votre navigateur, rien n&apos;est envoyé ailleurs.
         </p>
-        <p className="text-brun-doux text-base">
+        <p className="text-base text-brun-doux">
           Ceci est une démo de 5 recettes ; d&apos;autres arriveront bientôt.
         </p>
       </div>
       <Link
         href="/"
-        className="bg-orange-fonce hover:bg-brun mt-8 inline-flex min-h-11 items-center rounded-full px-6 font-semibold text-white"
+        className="mt-8 inline-flex min-h-11 items-center rounded-full bg-orange-fonce px-6 font-semibold text-white hover:bg-brun"
       >
         Voir les recettes
       </Link>

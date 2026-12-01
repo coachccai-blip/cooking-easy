@@ -23,7 +23,7 @@ export default function SelecteurPortions({ valeur, onChange }: Props) {
       </button>
       <output
         aria-live="polite"
-        className="font-titre min-w-8 text-center text-2xl font-bold tabular-nums"
+        className="min-w-8 text-center font-titre text-2xl font-bold tabular-nums"
       >
         {valeur}
       </output>

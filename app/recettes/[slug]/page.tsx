@@ -3,6 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CarteRecette from "@/components/CarteRecette";
 import RecetteInteractive from "@/components/RecetteInteractive";
+import {
+  IconeCouteau,
+  IconeEuro,
+  IconeFlamme,
+  IconeHorloge,
+  IconeToque,
+} from "@/components/Icones";
 import { asset } from "@/lib/chemin";
 import { dureeIso, formaterDuree, recettesAssociees, tempsTotal } from "@/lib/filtres";
 import { ajusterIngredient } from "@/lib/portions";
@@ -58,11 +65,26 @@ function donneesStructurees(r: Recette) {
   };
 }
 
-function Info({ libelle, valeur }: { libelle: string; valeur: string }) {
+function Info({
+  libelle,
+  valeur,
+  icone,
+}: {
+  libelle: string;
+  valeur: string;
+  icone: React.ReactNode;
+}) {
   return (
-    <div className="ring-sable flex flex-col rounded-2xl bg-white px-4 py-3 ring-1">
-      <dt className="text-brun-doux text-xs font-semibold tracking-wide uppercase">{libelle}</dt>
-      <dd className="font-titre text-lg font-bold">{valeur}</dd>
+    <div className="grid shrink-0 grid-cols-[auto_1fr] items-center gap-x-2 rounded-xl bg-white px-3 py-2 leading-tight ring-1 ring-sable">
+      <dt className="contents">
+        <span aria-hidden="true" className="row-span-2 text-orange-fonce">
+          {icone}
+        </span>
+        <span className="text-[0.7rem] font-semibold tracking-wide text-brun-doux uppercase">
+          {libelle}
+        </span>
+      </dt>
+      <dd className="col-start-2 text-sm font-bold">{valeur}</dd>
     </div>
   );
 }
@@ -83,71 +105,67 @@ export default async function PageRecette({ params }: Params) {
         }}
       />
 
-      <nav aria-label="Fil d'Ariane" className="no-print py-4 text-sm">
-        <ol className="text-brun-doux flex flex-wrap items-center gap-1">
-          <li>
-            <Link
-              href="/"
-              className="hover:text-orange-fonce inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-            >
-              Recettes
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page" className="text-brun font-medium">
-            {recette.titre}
-          </li>
-        </ol>
+      <nav aria-label="Fil d'Ariane" className="no-print pt-2 text-sm">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center gap-1 font-medium text-brun-doux underline-offset-4 hover:text-orange-fonce hover:underline"
+        >
+          <span aria-hidden="true">‹</span> Toutes les recettes
+        </Link>
       </nav>
 
       <article>
-        <header className="recette-hero grid items-center gap-6 md:grid-cols-2 md:gap-10">
+        <header className="recette-hero flex items-start gap-4 sm:items-center sm:gap-6">
           <div
-            className="overflow-hidden rounded-[2rem] shadow-md"
+            className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl shadow-sm sm:h-36 sm:w-36 lg:h-44 lg:w-44"
             style={{ backgroundColor: recette.couleur }}
           >
             <img
               src={asset(recette.image)}
               alt={recette.imageAlt}
-              width={800}
-              height={600}
+              width={176}
+              height={176}
               fetchPriority="high"
-              className="aspect-[4/3] h-auto w-full object-cover"
+              className="h-full w-full scale-125 object-cover"
             />
           </div>
-          <div>
-            <p className="text-orange-fonce text-sm font-semibold tracking-wider uppercase">
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider text-orange-fonce uppercase">
               {recette.categorie}
+              {recette.tags.includes("végétarien") && (
+                <span className="rounded-full bg-basilic px-2 py-0.5 tracking-normal text-white normal-case">
+                  végétarien
+                </span>
+              )}
             </p>
-            <h1 className="mt-1 text-4xl leading-tight font-bold sm:text-5xl">{recette.titre}</h1>
-            <p className="text-brun-doux mt-4 text-lg leading-relaxed">{recette.description}</p>
-            {recette.tags.length > 0 && (
-              <ul className="no-print mt-4 flex flex-wrap gap-2" aria-label="Mots-clés">
-                {recette.tags.map((t) => (
-                  <li
-                    key={t}
-                    className={`rounded-full px-3 py-1 text-sm font-medium ${
-                      t === "végétarien" ? "bg-basilic text-white" : "bg-jaune-clair text-brun"
-                    }`}
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <h1 className="mt-1 text-2xl leading-tight font-bold sm:text-4xl">{recette.titre}</h1>
+            <p className="mt-2 hidden leading-relaxed text-brun-doux sm:block sm:text-lg">
+              {recette.description}
+            </p>
           </div>
         </header>
+        <p className="mt-3 line-clamp-2 leading-relaxed text-brun-doux sm:hidden">
+          {recette.description}
+        </p>
 
-        <dl className="infos-recette my-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <Info libelle="Préparation" valeur={formaterDuree(recette.tempsPreparation)} />
-          <Info libelle="Cuisson" valeur={formaterDuree(recette.tempsCuisson)} />
+        <dl className="infos-recette -mx-4 my-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           <Info
-            libelle="Temps total"
-            valeur={`${formaterDuree(total)}${recette.tempsRepos ? ` + ${formaterDuree(recette.tempsRepos)} de repos` : ""}`}
+            icone={<IconeHorloge />}
+            libelle="Total"
+            valeur={`${formaterDuree(total)}${recette.tempsRepos ? ` + ${formaterDuree(recette.tempsRepos)} repos` : ""}`}
           />
-          <Info libelle="Difficulté" valeur={recette.difficulte} />
-          <Info libelle="Portions" valeur={String(recette.portions)} />
-          <Info libelle="Coût" valeur={recette.cout} />
+          <Info
+            icone={<IconeCouteau />}
+            libelle="Prép."
+            valeur={formaterDuree(recette.tempsPreparation)}
+          />
+          <Info
+            icone={<IconeFlamme />}
+            libelle="Cuisson"
+            valeur={formaterDuree(recette.tempsCuisson)}
+          />
+          <Info icone={<IconeToque />} libelle="Niveau" valeur={recette.difficulte} />
+          <Info icone={<IconeEuro />} libelle="Coût" valeur={recette.cout} />
         </dl>
 
         <RecetteInteractive
@@ -155,7 +173,7 @@ export default async function PageRecette({ params }: Params) {
           apresEtapes={
             <section
               aria-labelledby="titre-astuces"
-              className="encart-astuces border-jaune bg-jaune-clair/40 rounded-3xl border-2 p-5 sm:p-6"
+              className="encart-astuces rounded-3xl border-2 border-jaune bg-jaune-clair/40 p-5 sm:p-6"
             >
               <h2 id="titre-astuces" className="mb-3 text-2xl font-bold">
                 Astuces et variantes
@@ -176,11 +194,11 @@ export default async function PageRecette({ params }: Params) {
       </article>
 
       {associees.length > 0 && (
-        <section aria-labelledby="titre-associees" className="no-print mt-16">
-          <h2 id="titre-associees" className="mb-6 text-3xl font-bold">
+        <section aria-labelledby="titre-associees" className="no-print mt-12">
+          <h2 id="titre-associees" className="mb-4 text-2xl font-bold">
             À essayer aussi
           </h2>
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {associees.map((r) => (
               <li key={r.slug}>
                 <CarteRecette recette={r} titreNiveau="h3" />
@@ -190,7 +208,7 @@ export default async function PageRecette({ params }: Params) {
           <p className="mt-8 text-center">
             <Link
               href="/"
-              className="bg-orange-fonce hover:bg-brun inline-flex min-h-11 items-center rounded-full px-6 font-semibold text-white"
+              className="inline-flex min-h-11 items-center rounded-full bg-orange-fonce px-6 font-semibold text-white hover:bg-brun"
             >
               Toutes les recettes
             </Link>

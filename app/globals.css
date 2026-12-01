@@ -89,6 +89,9 @@
   .print-only {
     display: block !important;
   }
+  .panneau {
+    display: block !important;
+  }
   main {
     max-width: none !important;
     padding: 0 !important;
@@ -125,12 +128,12 @@
     grid-template-columns: 36% 1fr !important;
     gap: 7mm !important;
   }
-  .grille-recette aside {
+  .grille-recette #panneau-ingredients {
     position: static !important;
     max-height: none !important;
     overflow: visible !important;
   }
-  .grille-recette aside > section:first-child {
+  .grille-recette #panneau-ingredients > section:first-child {
     padding: 0 !important;
     background: none !important;
   }

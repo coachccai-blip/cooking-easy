@@ -30,30 +30,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col">
         <a
           href="#contenu"
-          className="focus:bg-brun sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:px-4 focus:py-3 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-brun focus:px-4 focus:py-3 focus:text-white"
         >
           Aller au contenu
         </a>
-        <header role="banner" className="border-sable bg-creme/95 border-b">
+        <header role="banner" className="border-b border-sable bg-creme/95">
           <nav
             aria-label="Navigation principale"
-            className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+            className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6"
           >
             <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl">
               <img
                 src={asset("/logo-96.webp")}
                 alt=""
-                width={48}
-                height={48}
-                className="h-12 w-12 drop-shadow-sm"
+                width={40}
+                height={40}
+                className="h-10 w-10 drop-shadow-sm"
               />
-              <span className="font-titre text-brun text-xl font-bold">
+              <span className="font-titre text-xl font-bold text-brun">
                 Cooking <span className="text-orange-fonce">Easy</span>
               </span>
             </Link>
             <Link
               href="/a-propos/"
-              className="text-brun-doux hover:bg-creme-fonce hover:text-brun flex min-h-11 items-center rounded-full px-4 font-medium"
+              className="flex min-h-11 items-center rounded-full px-4 font-medium text-brun-doux hover:bg-creme-fonce hover:text-brun"
             >
               À propos
             </Link>
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </div>
 
-        <footer role="contentinfo" className="bg-brun text-creme mt-16">
+        <footer role="contentinfo" className="mt-16 bg-brun text-creme">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
               <span className="font-titre text-base font-bold">

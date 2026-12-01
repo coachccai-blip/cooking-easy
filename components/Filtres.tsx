@@ -1,7 +1,7 @@
 "use client";
 
-import { CATEGORIES, type Categorie } from "@/lib/schema";
-import { FILTRES_DUREE, type CriteresFiltre, type FiltreDuree } from "@/lib/filtres";
+import { CATEGORIES } from "@/lib/schema";
+import { FILTRES_DUREE, aucunFiltre, type CriteresFiltre } from "@/lib/filtres";
 import { IconeLoupe } from "./Icones";
 
 type Props = {
@@ -28,27 +28,29 @@ function Puce({
       type="button"
       aria-pressed={actif}
       onClick={onClick}
-      className={`min-h-11 rounded-full border-2 px-4 text-sm font-semibold transition ${
+      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap transition ${
         actif
-          ? "border-orange bg-orange text-brun shadow-sm"
-          : "border-sable text-brun-doux hover:border-orange hover:text-brun bg-white"
+          ? "border-brun bg-brun text-white"
+          : "border-sable bg-white text-brun hover:border-orange"
       }`}
     >
+      {actif && <span aria-hidden="true">✓</span>}
       {children}
     </button>
   );
 }
 
+const EMOJI: Record<string, string> = { Entrée: "🥣", Plat: "🍳", Dessert: "🍫" };
+
 export default function Filtres({ criteres, onChange, onReinitialiser }: Props) {
-  const aucun =
-    criteres.categories.length === 0 && criteres.durees.length === 0 && !criteres.recherche;
+  const vide = aucunFiltre(criteres);
   return (
-    <div className="flex flex-col gap-4" role="search">
+    <div className="flex flex-col gap-2.5" role="search">
       <div className="relative">
         <label htmlFor="recherche" className="sr-only">
           Rechercher une recette par nom ou ingrédient
         </label>
-        <span className="text-brun-doux pointer-events-none absolute top-1/2 left-4 -translate-y-1/2">
+        <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-brun-doux">
           <IconeLoupe />
         </span>
         <input
@@ -56,16 +58,18 @@ export default function Filtres({ criteres, onChange, onReinitialiser }: Props) 
           type="search"
           value={criteres.recherche}
           onChange={(e) => onChange({ ...criteres, recherche: e.target.value })}
-          placeholder="Une recette, un ingrédient… (ex. œuf)"
+          placeholder="Plat ou ingrédient (ex. œuf)"
           autoComplete="off"
-          className="border-sable text-brun placeholder:text-brun-doux/80 focus:border-orange h-13 w-full rounded-2xl border-2 bg-white pr-4 pl-12 text-base focus:outline-none"
+          enterKeyHint="search"
+          className="h-12 w-full rounded-full border border-sable bg-white pr-4 pl-11 text-base text-brun shadow-sm placeholder:text-brun-doux/80 focus:border-orange focus:outline-none"
         />
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-        <fieldset className="flex flex-wrap items-center gap-2">
+      {/* Une seule ligne qui défile horizontalement sur mobile */}
+      <div className="-mx-4 flex snap-x [scrollbar-width:none] items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <fieldset className="contents">
           <legend className="sr-only">Catégorie</legend>
-          {CATEGORIES.map((c: Categorie) => (
+          {CATEGORIES.map((c) => (
             <Puce
               key={c}
               actif={criteres.categories.includes(c)}
@@ -73,13 +77,15 @@ export default function Filtres({ criteres, onChange, onReinitialiser }: Props) 
                 onChange({ ...criteres, categories: basculer(criteres.categories, c) })
               }
             >
+              <span aria-hidden="true">{EMOJI[c]}</span>
               {c}
             </Puce>
           ))}
         </fieldset>
-        <fieldset className="flex flex-wrap items-center gap-2">
+        <span aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-sable" />
+        <fieldset className="contents">
           <legend className="sr-only">Durée</legend>
-          {FILTRES_DUREE.map((d: { id: FiltreDuree; libelle: string }) => (
+          {FILTRES_DUREE.map((d) => (
             <Puce
               key={d.id}
               actif={criteres.durees.includes(d.id)}
@@ -89,14 +95,15 @@ export default function Filtres({ criteres, onChange, onReinitialiser }: Props) 
             </Puce>
           ))}
         </fieldset>
-        <button
-          type="button"
-          onClick={onReinitialiser}
-          disabled={aucun}
-          className="text-orange-fonce disabled:text-brun-doux/70 min-h-11 rounded-full px-4 text-sm font-semibold underline-offset-4 hover:underline disabled:cursor-default disabled:no-underline"
-        >
-          Tout afficher
-        </button>
+        {!vide && (
+          <button
+            type="button"
+            onClick={onReinitialiser}
+            className="flex min-h-11 shrink-0 items-center rounded-full px-3 text-sm font-semibold whitespace-nowrap text-orange-fonce underline underline-offset-4"
+          >
+            Tout afficher
+          </button>
+        )}
       </div>
     </div>
   );

@@ -86,7 +86,7 @@ export default function Minuteur({ minutes, etape }: Props) {
     return (
       <div
         role="alert"
-        className="alerte-minuteur text-brun flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 font-bold"
+        className="alerte-minuteur flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 font-bold text-brun"
       >
         <span>⏰ Temps écoulé pour l&apos;étape {etape} !</span>
         <button type="button" onClick={arreter} className={`${btn} bg-brun text-white`}>
@@ -102,7 +102,7 @@ export default function Minuteur({ minutes, etape }: Props) {
       role="timer"
       aria-label={`Minuteur de l'étape ${etape}`}
     >
-      <span className="bg-brun font-titre text-jaune min-w-20 rounded-full px-4 py-2 text-center text-xl font-bold tabular-nums">
+      <span className="min-w-20 rounded-full bg-brun px-4 py-2 text-center font-titre text-xl font-bold text-jaune tabular-nums">
         {formaterChrono(restant)}
       </span>
       {statut === "en-cours" ? (

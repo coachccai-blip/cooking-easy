@@ -7,32 +7,30 @@ export default function Accueil() {
   const recettes = getRecettes().map(resumer);
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="from-jaune via-orange to-orange text-brun relative my-6 overflow-hidden rounded-[2rem] bg-gradient-to-br px-6 py-10 shadow-md sm:my-10 sm:px-10 sm:py-14">
+      <section className="relative mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-jaune via-orange to-orange px-5 py-5 shadow-sm sm:mt-6 sm:px-8 sm:py-7">
         <div
           aria-hidden="true"
-          className="bg-jaune/40 absolute -top-16 -right-10 h-56 w-56 rounded-full blur-2xl"
+          className="absolute -top-12 -right-8 h-40 w-40 rounded-full bg-jaune/50 blur-2xl"
         />
-        <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl">
-            <h1 className="text-brun text-4xl leading-tight font-bold sm:text-5xl">
+        <div className="relative flex items-center justify-between gap-6">
+          <div className="max-w-3xl">
+            <h1 className="text-2xl leading-tight font-bold text-brun sm:text-4xl">
               Des recettes simples,{" "}
-              <span className="bg-creme text-orange-fonce rounded-xl box-decoration-clone px-2">
+              <span className="rounded-lg bg-creme box-decoration-clone px-1.5 text-orange-fonce">
                 expliquées pas à pas
               </span>
             </h1>
-            <p className="text-brun mt-4 max-w-md text-lg font-medium">
-              Des plats du quotidien, faisables à la maison sans matériel spécialisé. Choisissez,
-              suivez les étapes, régalez-vous.
+            <p className="mt-2 text-base font-medium text-brun sm:text-lg">
+              Choisissez un plat, cochez, suivez les étapes. Sans matériel spécial.
             </p>
           </div>
           <img
             src={asset("/logo-192.webp")}
-            srcSet={`${asset("/logo-192.webp")} 1x, ${asset("/logo-512.webp")} 2x`}
-            alt="Logo Cooking Easy : une toque de chef entourée d'ingrédients"
-            width={192}
-            height={192}
+            alt=""
+            width={112}
+            height={112}
             loading="lazy"
-            className="hidden h-44 w-44 rotate-3 drop-shadow-xl sm:block lg:h-52 lg:w-52"
+            className="hidden h-28 w-28 rotate-3 drop-shadow-lg lg:block"
           />
         </div>
       </section>

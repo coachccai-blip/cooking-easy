@@ -12,43 +12,64 @@ type Props = {
 };
 
 export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
+  // L'étape « en cours » est la première non faite.
+  const enCours = etapes.findIndex((_, i) => !faites.includes(i));
   return (
-    <ol className="flex flex-col gap-3">
+    <ol className="flex flex-col gap-2">
       {etapes.map((etape, i) => {
         const faite = faites.includes(i);
+        const courante = i === enCours;
         return (
           <li
             key={i}
-            className={`carte-etape rounded-2xl border-2 bg-white p-4 transition sm:p-5 ${
-              faite ? "border-sable bg-white/60" : "border-transparent shadow-sm"
+            className={`carte-etape rounded-2xl p-3 transition sm:p-4 ${
+              faite
+                ? "bg-white/50"
+                : courante
+                  ? "bg-white shadow-md ring-2 ring-orange"
+                  : "bg-white shadow-sm ring-1 ring-sable"
             }`}
           >
             <button
               type="button"
               aria-pressed={faite}
               onClick={() => onBasculer(i)}
-              className="flex w-full items-start gap-4 rounded-xl text-left"
+              className="flex w-full items-start gap-3 rounded-xl text-left"
             >
               <span
                 aria-hidden="true"
-                className={`font-titre flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold ${
-                  faite ? "bg-basilic text-white" : "bg-orange text-brun"
+                className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-titre text-base font-bold transition ${
+                  faite
+                    ? "bg-basilic text-white"
+                    : courante
+                      ? "bg-orange text-brun"
+                      : "bg-creme-fonce text-brun"
                 }`}
               >
                 {faite ? <IconeCoche className="h-5 w-5" /> : i + 1}
               </span>
-              <span className="flex flex-col gap-1 pt-1.5">
+              <span className="flex min-w-0 flex-col gap-1">
                 <span className="sr-only">
                   Étape {i + 1}
-                  {faite ? " (faite)" : ""} :{" "}
+                  {faite ? " (faite)" : courante ? " (en cours)" : ""} :{" "}
                 </span>
+                {courante && (
+                  <span
+                    aria-hidden="true"
+                    className="no-print text-xs font-bold tracking-wider text-orange-fonce uppercase"
+                  >
+                    À faire maintenant
+                  </span>
+                )}
                 <span
-                  className={`texte-etape text-lg leading-relaxed ${faite ? "text-brun-doux decoration-sable line-through" : ""}`}
+                  className={`texte-etape text-lg leading-relaxed ${
+                    faite ? "text-brun-doux line-through decoration-sable" : ""
+                  }`}
                 >
                   {etape.texte}
                 </span>
                 {etape.dureeMinutes && (
-                  <span className="text-brun-doux flex items-center gap-1.5 text-sm">
+                  <span className="flex items-center gap-1.5 text-sm text-brun-doux">
                     <IconeHorloge />
                     {formaterDuree(etape.dureeMinutes)}
                   </span>
@@ -56,7 +77,7 @@ export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
               </span>
             </button>
             {etape.minuteur && etape.dureeMinutes && (
-              <div className="no-print mt-3 pl-15">
+              <div className="no-print mt-2 pl-12">
                 <Minuteur minutes={etape.dureeMinutes} etape={i + 1} />
               </div>
             )}

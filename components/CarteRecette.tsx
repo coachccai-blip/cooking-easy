@@ -6,53 +6,73 @@ import { IconeHorloge, IconePersonnes, IconeToque } from "./Icones";
 
 type Props = { recette: RecetteResume; titreNiveau?: "h2" | "h3" };
 
-/** Carte entièrement cliquable : le lien couvre toute la carte. */
+/**
+ * Carte compacte : petite vignette à gauche, infos à droite.
+ * Toute la carte est cliquable (le lien du titre la recouvre).
+ */
 export default function CarteRecette({ recette, titreNiveau = "h2" }: Props) {
   const Titre = titreNiveau;
   const total = tempsTotal(recette);
   return (
-    <article className="group ring-sable focus-within:ring-orange-vif relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 transition focus-within:ring-2 hover:-translate-y-1 hover:shadow-lg">
-      <div className="aspect-[4/3] overflow-hidden" style={{ backgroundColor: recette.couleur }}>
+    <article className="group relative flex h-full items-center gap-4 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-sable transition focus-within:ring-2 focus-within:ring-orange-vif hover:-translate-y-0.5 hover:shadow-md hover:ring-orange/60">
+      <div
+        className="h-24 w-24 shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-28"
+        style={{ backgroundColor: recette.couleur }}
+      >
         <img
           src={asset(recette.image)}
           alt={recette.imageAlt}
-          width={800}
-          height={600}
+          width={112}
+          height={112}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          className="h-full w-full scale-125 object-cover transition duration-300 group-hover:scale-[1.35]"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <p className="text-orange-fonce text-xs font-semibold tracking-wider uppercase">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-orange-fonce uppercase">
           {recette.categorie}
+          {recette.tags.includes("végétarien") && (
+            <span className="rounded-full bg-basilic px-2 py-0.5 text-[0.65rem] tracking-normal text-white normal-case">
+              végé
+            </span>
+          )}
         </p>
-        <Titre className="text-xl leading-snug font-bold">
+        <Titre className="text-lg leading-snug font-bold">
           <Link
             href={`/recettes/${recette.slug}/`}
-            className="after:absolute after:inset-0 after:content-[''] focus:outline-none"
+            className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-none"
           >
             {recette.titre}
           </Link>
         </Titre>
-        <ul className="text-brun-doux mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <li className="flex items-center gap-1.5">
+        <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-brun-doux">
+          <li className="flex items-center gap-1">
             <IconeHorloge />
             <span className="sr-only">Temps total :</span>
             {formaterDuree(total)}
-            {recette.tempsRepos ? ` + ${formaterDuree(recette.tempsRepos)} de repos` : ""}
+            {recette.tempsRepos && recette.tempsRepos >= 60 ? (
+              <span className="text-xs">+ repos</span>
+            ) : null}
           </li>
-          <li className="flex items-center gap-1.5">
+          <li className="flex items-center gap-1">
             <IconeToque />
             <span className="sr-only">Difficulté :</span>
             {recette.difficulte}
           </li>
-          <li className="flex items-center gap-1.5">
+          <li className="flex items-center gap-1">
             <IconePersonnes />
-            {recette.portions} portions
+            <span className="sr-only">Portions :</span>
+            {recette.portions}
           </li>
         </ul>
       </div>
+      <span
+        aria-hidden="true"
+        className="pr-1 text-2xl text-sable transition group-hover:translate-x-0.5 group-hover:text-orange-fonce"
+      >
+        ›
+      </span>
     </article>
   );
 }
