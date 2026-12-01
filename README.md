@@ -12,6 +12,18 @@ Site de démo présentant 5 recettes maison simples, expliquées pas à pas : in
 - Impression : version A4 sans en-tête ni boutons (1 à 2 pages).
 - Mémoire locale : portions et cases cochées conservées par recette (localStorage), bouton « Recommencer ».
 
+## Application installable (PWA)
+
+Le site s'installe comme une application sur iPhone, iPad et Android : icône sur l'écran d'accueil, plein écran, et fonctionnement **hors connexion**.
+
+- **Android / Chrome / Edge** : bandeau « Installer » en haut du site (invite native du navigateur), ou menu ⋮ → « Installer l'application ».
+- **iPhone / iPad** : Safari n'a pas d'invite automatique ; le bouton « Installer » affiche le mode d'emploi (Partager → « Sur l'écran d'accueil » → Ajouter). Les mêmes instructions sont sur la page À propos.
+- Le bandeau peut être fermé (il ne revient pas avant 30 jours) et disparaît une fois l'app installée.
+
+Fichiers concernés : `app/manifest.ts` (manifeste), `public/icons/` et `app/apple-icon.png` (icônes, dont versions « maskable » pour Android), `components/InstallationApp.tsx` (enregistrement du service worker et bandeau), `scripts/generer-service-worker.mjs` (génère `out/sw.js` après chaque build : tout le site est mis en cache, les pages sont servies réseau d'abord puis cache, les fichiers statiques cache d'abord).
+
+Le service worker n'est actif qu'en production (`npm run build`), pas avec `npm run dev`.
+
 ## Lancer le projet
 
 Prérequis : Node.js 20 ou plus.
@@ -62,7 +74,7 @@ lib/                 schéma Zod, chargement des recettes, fonctions pures (port
 public/              logo (les photos web y sont générées)
 tests/               tests Vitest
 assets/              logo et photos originales en haute définition
-scripts/             optimisation des photos
+scripts/             optimisation des photos, génération du service worker
 ```
 
 ## Déploiement sur GitHub Pages

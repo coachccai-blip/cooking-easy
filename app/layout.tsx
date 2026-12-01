@@ -4,6 +4,7 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { asset } from "@/lib/chemin";
+import InstallationApp from "@/components/InstallationApp";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
   description:
     "Des recettes maison simples, réalisables sans matériel spécialisé et expliquées pas à pas : ingrédients, étapes, temps et astuces.",
   applicationName: "Cooking Easy",
+  appleWebApp: { capable: true, title: "Cooking Easy", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
+  // Pour les versions d'iOS antérieures à 17.
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
@@ -62,6 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
           </nav>
         </header>
+
+        <InstallationApp />
 
         <div id="contenu" className="flex-1">
           {children}

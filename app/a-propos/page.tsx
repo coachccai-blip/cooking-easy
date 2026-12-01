@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { asset } from "@/lib/chemin";
+import { EtapesIos } from "@/components/InstallationApp";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -37,6 +38,28 @@ export default function APropos() {
           Ceci est une démo de 5 recettes ; d&apos;autres arriveront bientôt.
         </p>
       </div>
+      <section
+        id="installer"
+        aria-labelledby="titre-installer"
+        className="mt-10 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-sable sm:p-6"
+      >
+        <h2 id="titre-installer" className="text-2xl font-bold">
+          Installer l&apos;application
+        </h2>
+        <p className="mt-2 text-brun-doux">
+          Cooking Easy s&apos;installe comme une application : icône sur l&apos;écran
+          d&apos;accueil, plein écran, et recettes disponibles même sans connexion.
+        </p>
+        <h3 className="mt-5 mb-3 text-lg font-bold">Sur iPhone ou iPad (Safari)</h3>
+        <EtapesIos />
+        <h3 className="mt-6 mb-2 text-lg font-bold">Sur Android (Chrome)</h3>
+        <p>
+          Touchez <strong>Installer</strong> dans le bandeau en haut du site, ou ouvrez le menu{" "}
+          <strong>⋮</strong> puis <strong>« Installer l&apos;application »</strong> (ou « Ajouter à
+          l&apos;écran d&apos;accueil »).
+        </p>
+      </section>
+
       <Link
         href="/"
         className="mt-8 inline-flex min-h-11 items-center rounded-full bg-orange-fonce px-6 font-semibold text-white hover:bg-brun"
