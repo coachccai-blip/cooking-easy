@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Site de démo : 5 recettes maison expliquées pas à pas",
   "scripts": {
+    "photos": "node scripts/optimiser-photos.mjs",
+    "predev": "npm run photos",
+    "prebuild": "npm run photos",
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
@@ -44,6 +47,7 @@
     "postcss": "^8.5.34",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"

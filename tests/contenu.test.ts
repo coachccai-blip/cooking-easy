@@ -4,6 +4,17 @@ import { describe, expect, it } from "vitest";
 import { recetteSchema } from "@/lib/schema";
 
 const dossier = path.join(__dirname, "..", "content", "recettes");
+/** Une photo « /images/photos/x.jpg » doit avoir sa source dans assets/photos/x.(png|jpg…). */
+function existePhoto(image: string): boolean {
+  const racine = path.join(__dirname, "..");
+  if (!image.startsWith("/images/photos/"))
+    return fs.existsSync(path.join(racine, "public", image));
+  const nom = path.basename(image).replace(/\.[^.]+$/, "");
+  return fs
+    .readdirSync(path.join(racine, "assets", "photos"))
+    .some((f) => f.replace(/\.[^.]+$/, "") === nom);
+}
+
 const fichiers = fs.readdirSync(dossier).filter((f) => f.endsWith(".json"));
 
 describe("fichiers de recettes", () => {
@@ -24,7 +35,12 @@ describe("fichiers de recettes", () => {
     expect(data.etapes.length).toBeLessThanOrEqual(10);
     expect(data.astuces.length).toBeGreaterThanOrEqual(2);
     expect(data.astuces.length).toBeLessThanOrEqual(4);
-    expect(fs.existsSync(path.join(__dirname, "..", "public", data.image))).toBe(true);
+    const images: string[] = [
+      data.image,
+      ...data.ingredients.map((i: { image?: string }) => i.image),
+      ...data.etapes.map((e: { image?: string }) => e.image),
+    ].filter(Boolean);
+    for (const image of images) expect(existePhoto(image), image).toBe(true);
   });
 
   it("refuse une recette à laquelle il manque un champ obligatoire", () => {

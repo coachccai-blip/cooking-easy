@@ -1,21 +1,32 @@
 {
   "slug": "spaghetti-carbonara",
   "titre": "Spaghetti carbonara",
-  "description": "La vraie carbonara : œufs, fromage, poivre et lardons, sans crème. Crémeuse grâce à l'eau de cuisson.",
+  "description": "La vraie carbonara romaine : jaunes d'œufs, pecorino et guanciale, sans crème.",
   "categorie": "Plat",
   "difficulte": "Facile",
-  "cout": "€",
+  "cout": "€€",
   "portions": 4,
-  "tempsPreparation": 8,
+  "tempsPreparation": 10,
   "tempsCuisson": 12,
-  "image": "/images/spaghetti-carbonara.svg",
-  "imageAlt": "Assiette de spaghetti nappés d'une sauce crémeuse, avec lardons dorés et poivre noir",
+  "image": "/images/photos/spaghetti-carbonara.jpg",
+  "imageAlt": "Assiette de spaghetti carbonara à la sauce crémeuse, avec morceaux de guanciale dorés, pecorino râpé et poivre noir",
   "couleur": "#E8B04A",
   "tags": ["pâtes", "classique", "rapide"],
   "ustensiles": ["Grande casserole", "Grande poêle", "Saladier", "Râpe", "Pince à pâtes"],
   "ingredients": [
-    { "groupe": null, "quantite": 400, "unite": "g", "nom": "spaghetti" },
-    { "groupe": null, "quantite": 150, "unite": "g", "nom": "lardons ou guanciale" },
+    {
+      "groupe": null,
+      "quantite": 400,
+      "unite": "g",
+      "nom": "spaghetti"
+    },
+    {
+      "groupe": null,
+      "quantite": 150,
+      "unite": "g",
+      "nom": "lardons ou guanciale",
+      "image": "/images/photos/ingredient-guanciale.jpg"
+    },
     {
       "groupe": null,
       "quantite": 3,
@@ -30,9 +41,25 @@
       "nom": "œufs entiers",
       "nomSingulier": "œuf entier"
     },
-    { "groupe": null, "quantite": 60, "unite": "g", "nom": "parmesan ou pecorino râpé" },
-    { "groupe": null, "quantite": null, "unite": null, "nom": "poivre noir du moulin" },
-    { "groupe": null, "quantite": null, "unite": null, "nom": "gros sel pour l'eau des pâtes" }
+    {
+      "groupe": null,
+      "quantite": 60,
+      "unite": "g",
+      "nom": "parmesan ou pecorino râpé",
+      "image": "/images/photos/ingredient-pecorino.jpg"
+    },
+    {
+      "groupe": null,
+      "quantite": null,
+      "unite": null,
+      "nom": "poivre noir du moulin"
+    },
+    {
+      "groupe": null,
+      "quantite": null,
+      "unite": null,
+      "nom": "gros sel pour l'eau des pâtes"
+    }
   ],
   "etapes": [
     {
@@ -52,7 +79,10 @@
       "dureeMinutes": 9,
       "minuteur": true
     },
-    { "texte": "Avant d'égoutter, prélever une louche d'eau de cuisson.", "dureeMinutes": null },
+    {
+      "texte": "Avant d'égoutter, prélever une louche d'eau de cuisson.",
+      "dureeMinutes": null
+    },
     {
       "texte": "Mettre les pâtes égouttées dans la poêle des lardons, hors du feu, et mélanger pour les enrober de gras.",
       "dureeMinutes": 1

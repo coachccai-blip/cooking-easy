@@ -2,6 +2,7 @@
 
 import { ajusterIngredient, grouperIngredients } from "@/lib/portions";
 import type { Ingredient } from "@/lib/schema";
+import { photo } from "@/lib/chemin";
 
 type Props = {
   ingredients: Ingredient[];
@@ -33,16 +34,16 @@ export default function ListeIngredients({
                 <li key={index} className="border-b border-sable/70 last:border-0">
                   <label
                     htmlFor={id}
-                    className="flex min-h-11 cursor-pointer items-start gap-3 py-2"
+                    className="flex min-h-11 cursor-pointer items-center gap-3 py-1.5"
                   >
                     <input
                       id={id}
                       type="checkbox"
                       checked={coche}
                       onChange={() => onBasculer(index)}
-                      className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded accent-orange-fonce"
+                      className="h-6 w-6 shrink-0 cursor-pointer rounded accent-orange-fonce"
                     />
-                    <span className={coche ? "text-brun-doux line-through" : ""}>
+                    <span className={`flex-1 ${coche ? "text-brun-doux line-through" : ""}`}>
                       {aff.quantite ? (
                         <>
                           <strong className="font-semibold">{aff.quantite}</strong> {aff.nom}
@@ -54,6 +55,19 @@ export default function ListeIngredients({
                         </>
                       )}
                     </span>
+                    {item.image && (
+                      <img
+                        src={photo(item.image, 160)}
+                        alt=""
+                        width={44}
+                        height={44}
+                        loading="lazy"
+                        decoding="async"
+                        className={`no-print h-11 w-11 shrink-0 rounded-full object-cover shadow-sm ring-2 ring-white transition ${
+                          coche ? "opacity-40 grayscale" : ""
+                        }`}
+                      />
+                    )}
                   </label>
                 </li>
               );

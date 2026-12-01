@@ -1,15 +1,15 @@
 {
   "slug": "veloute-de-potimarron",
   "titre": "Velouté de potimarron",
-  "description": "Un velouté doux et onctueux, sans éplucher la courge. Idéal pour les soirées d'automne.",
+  "description": "Un velouté doux et onctueux ; la peau du potimarron se mange, pas besoin de l'éplucher.",
   "categorie": "Entrée",
   "difficulte": "Facile",
   "cout": "€",
   "portions": 4,
   "tempsPreparation": 15,
-  "tempsCuisson": 25,
-  "image": "/images/veloute-de-potimarron.svg",
-  "imageAlt": "Bol de velouté orange vif nappé d'un filet de crème et de graines de courge",
+  "tempsCuisson": 30,
+  "image": "/images/photos/veloute-potimarron.jpg",
+  "imageAlt": "Bol de velouté de potimarron orange vif, nappé d'un filet de crème, de graines de courge grillées et de poivre",
   "couleur": "#F28A1E",
   "tags": ["végétarien", "automne", "soupe"],
   "ustensiles": [
@@ -19,8 +19,21 @@
     "Mixeur plongeant"
   ],
   "ingredients": [
-    { "groupe": null, "quantite": 1, "unite": "kg", "nom": "potimarron" },
-    { "groupe": null, "quantite": 1, "unite": null, "nom": "oignons", "nomSingulier": "oignon" },
+    {
+      "groupe": null,
+      "quantite": 1,
+      "unite": "kg",
+      "nom": "potimarron",
+      "image": "/images/photos/ingredient-potimarron.jpg"
+    },
+    {
+      "groupe": null,
+      "quantite": 1,
+      "unite": null,
+      "nom": "oignons",
+      "nomSingulier": "oignon",
+      "image": "/images/photos/ingredient-oignon.jpg"
+    },
     {
       "groupe": null,
       "quantite": 1,
@@ -28,20 +41,56 @@
       "nom": "gousses d'ail",
       "nomSingulier": "gousse d'ail"
     },
-    { "groupe": null, "quantite": 1, "unite": "c. à soupe", "nom": "huile d'olive" },
-    { "groupe": null, "quantite": 800, "unite": "ml", "nom": "bouillon de légumes" },
-    { "groupe": null, "quantite": 100, "unite": "ml", "nom": "crème liquide" },
-    { "groupe": null, "quantite": 1, "unite": "pincée", "nom": "muscade" },
-    { "groupe": null, "quantite": null, "unite": null, "nom": "sel" },
-    { "groupe": null, "quantite": null, "unite": null, "nom": "poivre" }
+    {
+      "groupe": null,
+      "quantite": 1,
+      "unite": "c. à soupe",
+      "nom": "huile d'olive"
+    },
+    {
+      "groupe": null,
+      "quantite": 800,
+      "unite": "ml",
+      "nom": "bouillon de légumes"
+    },
+    {
+      "groupe": null,
+      "quantite": 100,
+      "unite": "ml",
+      "nom": "crème liquide"
+    },
+    {
+      "groupe": null,
+      "quantite": 1,
+      "unite": "pincée",
+      "nom": "muscade"
+    },
+    {
+      "groupe": null,
+      "quantite": null,
+      "unite": null,
+      "nom": "sel"
+    },
+    {
+      "groupe": null,
+      "quantite": null,
+      "unite": null,
+      "nom": "poivre"
+    }
   ],
   "etapes": [
     {
       "texte": "Laver le potimarron, le couper en deux et retirer les graines avec une cuillère. Inutile de l'éplucher.",
       "dureeMinutes": 5
     },
-    { "texte": "Couper la chair en cubes d'environ 3 cm.", "dureeMinutes": 5 },
-    { "texte": "Émincer l'oignon et l'ail.", "dureeMinutes": 3 },
+    {
+      "texte": "Couper la chair en cubes d'environ 3 cm.",
+      "dureeMinutes": 5
+    },
+    {
+      "texte": "Émincer l'oignon et l'ail.",
+      "dureeMinutes": 3
+    },
     {
       "texte": "Faire revenir l'oignon dans l'huile d'olive à feu moyen jusqu'à ce qu'il soit translucide, puis ajouter l'ail.",
       "dureeMinutes": 4,
@@ -57,14 +106,17 @@
     },
     {
       "texte": "Couvrir et laisser cuire à petits bouillons jusqu'à ce que la pointe d'un couteau s'enfonce sans résistance.",
-      "dureeMinutes": 20,
+      "dureeMinutes": 25,
       "minuteur": true
     },
     {
       "texte": "Hors du feu, ajouter la crème et la muscade, puis mixer longuement jusqu'à obtenir un velouté lisse.",
       "dureeMinutes": 2
     },
-    { "texte": "Goûter, rectifier l'assaisonnement et servir bien chaud.", "dureeMinutes": null }
+    {
+      "texte": "Goûter, rectifier l'assaisonnement et servir bien chaud.",
+      "dureeMinutes": null
+    }
   ],
   "astuces": [
     "Trop épais ? Ajoutez un peu de bouillon ou de lait chaud en mixant.",

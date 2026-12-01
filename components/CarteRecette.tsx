@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { asset } from "@/lib/chemin";
+import { srcPhoto } from "@/lib/chemin";
 import { formaterDuree, tempsTotal } from "@/lib/filtres";
 import type { RecetteResume } from "@/lib/resume";
 import { IconeHorloge, IconePersonnes, IconeToque } from "./Icones";
@@ -20,13 +20,13 @@ export default function CarteRecette({ recette, titreNiveau = "h2" }: Props) {
         style={{ backgroundColor: recette.couleur }}
       >
         <img
-          src={asset(recette.image)}
+          {...srcPhoto(recette.image, 112)}
           alt={recette.imageAlt}
           width={112}
           height={112}
           loading="lazy"
           decoding="async"
-          className="h-full w-full scale-125 object-cover transition duration-300 group-hover:scale-[1.35]"
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">

@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>{" "}
               — des recettes simples, expliquées pas à pas.
             </p>
-            <p className="text-creme/80">Démo · visuels de remplacement</p>
+            <p className="text-creme/80">Démo · 5 recettes</p>
           </div>
         </footer>
       </body>

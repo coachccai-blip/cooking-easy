@@ -10,7 +10,7 @@ import {
   IconeHorloge,
   IconeToque,
 } from "@/components/Icones";
-import { asset } from "@/lib/chemin";
+import { srcPhoto, urlAbsolue } from "@/lib/chemin";
 import { dureeIso, formaterDuree, recettesAssociees, tempsTotal } from "@/lib/filtres";
 import { ajusterIngredient } from "@/lib/portions";
 import { getRecette, getRecettes } from "@/lib/recettes";
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: recette.description,
       type: "article",
       locale: "fr_FR",
-      images: [{ url: asset(recette.image), alt: recette.imageAlt }],
+      images: [{ url: urlAbsolue(recette.image), alt: recette.imageAlt }],
     },
   };
 }
@@ -47,7 +47,7 @@ function donneesStructurees(r: Recette) {
     "@type": "Recipe",
     name: r.titre,
     description: r.description,
-    image: [asset(r.image)],
+    image: [urlAbsolue(r.image)],
     recipeCategory: r.categorie,
     recipeCuisine: "Française",
     keywords: r.tags.join(", "),
@@ -121,12 +121,12 @@ export default async function PageRecette({ params }: Params) {
             style={{ backgroundColor: recette.couleur }}
           >
             <img
-              src={asset(recette.image)}
+              {...srcPhoto(recette.image, 176)}
               alt={recette.imageAlt}
               width={176}
               height={176}
               fetchPriority="high"
-              className="h-full w-full scale-125 object-cover"
+              className="h-full w-full object-cover"
             />
           </div>
           <div className="min-w-0">

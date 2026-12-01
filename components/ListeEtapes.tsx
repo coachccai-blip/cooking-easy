@@ -2,6 +2,7 @@
 
 import type { Etape } from "@/lib/schema";
 import { formaterDuree } from "@/lib/filtres";
+import { photo } from "@/lib/chemin";
 import { IconeCoche, IconeHorloge } from "./Icones";
 import Minuteur from "./Minuteur";
 
@@ -75,6 +76,19 @@ export default function ListeEtapes({ etapes, faites, onBasculer }: Props) {
                   </span>
                 )}
               </span>
+              {etape.image && (
+                <img
+                  src={photo(etape.image, 160)}
+                  alt={etape.imageAlt ?? ""}
+                  width={72}
+                  height={72}
+                  loading="lazy"
+                  decoding="async"
+                  className={`no-print ml-auto h-16 w-16 shrink-0 rounded-xl object-cover shadow-sm sm:h-18 sm:w-18 ${
+                    faite ? "opacity-50 grayscale" : ""
+                  }`}
+                />
+              )}
             </button>
             {etape.minuteur && etape.dureeMinutes && (
               <div className="no-print mt-2 pl-12">

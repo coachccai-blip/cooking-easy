@@ -1,16 +1,16 @@
 {
   "slug": "mousse-au-chocolat",
   "titre": "Mousse au chocolat",
-  "description": "Une mousse aérienne et intense, avec seulement trois ingrédients. À préparer quelques heures à l'avance.",
+  "description": "Une mousse aérienne avec seulement quatre ingrédients. À préparer quelques heures à l'avance.",
   "categorie": "Dessert",
   "difficulte": "Moyen",
   "cout": "€",
   "portions": 6,
-  "tempsPreparation": 15,
+  "tempsPreparation": 20,
   "tempsCuisson": 5,
   "tempsRepos": 180,
-  "image": "/images/mousse-au-chocolat.svg",
-  "imageAlt": "Verrines de mousse au chocolat noir décorées de copeaux de chocolat",
+  "image": "/images/photos/mousse-chocolat.jpg",
+  "imageAlt": "Verrine de mousse au chocolat noir aérienne, couverte de copeaux de chocolat, avec une cuillère à côté",
   "couleur": "#5A2410",
   "tags": ["chocolat", "sans cuisson au four", "à l'avance", "végétarien"],
   "ustensiles": [
@@ -21,21 +21,37 @@
     "6 verrines ou un saladier"
   ],
   "ingredients": [
-    { "groupe": null, "quantite": 200, "unite": "g", "nom": "chocolat noir pâtissier (60 à 70 %)" },
+    {
+      "groupe": null,
+      "quantite": 200,
+      "unite": "g",
+      "nom": "chocolat noir pâtissier (60 à 70 %)",
+      "image": "/images/photos/ingredient-chocolat.jpg"
+    },
     {
       "groupe": null,
       "quantite": 6,
       "unite": null,
       "nom": "œufs très frais",
-      "nomSingulier": "œuf très frais"
+      "nomSingulier": "œuf très frais",
+      "image": "/images/photos/ingredient-oeufs.jpg"
     },
-    { "groupe": null, "quantite": 30, "unite": "g", "nom": "sucre" },
-    { "groupe": null, "quantite": 20, "unite": "g", "nom": "beurre" },
-    { "groupe": null, "quantite": 1, "unite": "pincée", "nom": "sel" }
+    {
+      "groupe": null,
+      "quantite": 30,
+      "unite": "g",
+      "nom": "sucre"
+    },
+    {
+      "groupe": null,
+      "quantite": 1,
+      "unite": "pincée",
+      "nom": "sel"
+    }
   ],
   "etapes": [
     {
-      "texte": "Casser le chocolat en morceaux et le faire fondre au bain-marie avec le beurre, en remuant doucement.",
+      "texte": "Casser le chocolat en morceaux et le faire fondre au bain-marie en remuant doucement.",
       "dureeMinutes": 5,
       "minuteur": true
     },
@@ -43,13 +59,24 @@
       "texte": "Retirer du feu et laisser tiédir : le chocolat ne doit plus être chaud au toucher.",
       "dureeMinutes": 5
     },
-    { "texte": "Séparer les blancs des jaunes dans deux bols bien propres.", "dureeMinutes": 3 },
-    { "texte": "Incorporer les jaunes un à un au chocolat tiède en fouettant.", "dureeMinutes": 1 },
+    {
+      "texte": "Séparer les blancs des jaunes dans deux bols bien propres.",
+      "dureeMinutes": 3
+    },
+    {
+      "texte": "Incorporer les jaunes un à un au chocolat tiède en fouettant.",
+      "dureeMinutes": 1
+    },
     {
       "texte": "Monter les blancs en neige avec la pincée de sel. Quand ils deviennent mousseux, ajouter le sucre en pluie et fouetter jusqu'à obtenir des pics souples.",
-      "dureeMinutes": 4
+      "dureeMinutes": 4,
+      "image": "/images/photos/ingredient-blancs-neige.jpg",
+      "imageAlt": "Blancs montés en neige ferme et brillante dans un saladier en verre, avec un fouet"
     },
-    { "texte": "Mélanger un tiers des blancs au chocolat pour l'assouplir.", "dureeMinutes": null },
+    {
+      "texte": "Mélanger un tiers des blancs au chocolat pour l'assouplir.",
+      "dureeMinutes": null
+    },
     {
       "texte": "Incorporer délicatement le reste des blancs à la maryse, en soulevant la masse du fond vers le haut, jusqu'à disparition des traces blanches.",
       "dureeMinutes": 2

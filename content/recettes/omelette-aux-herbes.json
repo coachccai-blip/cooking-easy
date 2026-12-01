@@ -1,27 +1,70 @@
 {
   "slug": "omelette-aux-herbes",
   "titre": "Omelette aux fines herbes",
-  "description": "Une omelette baveuse et parfumée, prête en 10 minutes. Le dîner express par excellence.",
+  "description": "Une omelette baveuse et parfumée, prête en 10 minutes.",
   "categorie": "Plat",
   "difficulte": "Facile",
   "cout": "€",
   "portions": 2,
   "tempsPreparation": 5,
   "tempsCuisson": 5,
-  "image": "/images/omelette-aux-herbes.svg",
-  "imageAlt": "Omelette dorée pliée dans une poêle, parsemée de ciboulette et de persil",
+  "image": "/images/photos/omelette-aux-herbes.jpg",
+  "imageAlt": "Omelette dorée et baveuse pliée en deux, parsemée de ciboulette et de persil, servie avec une tranche de pain de campagne",
   "couleur": "#FDBA03",
   "tags": ["rapide", "végétarien"],
   "ustensiles": ["Poêle antiadhésive 24 cm", "Saladier", "Fouet ou fourchette", "Spatule souple"],
   "ingredients": [
-    { "groupe": null, "quantite": 4, "unite": null, "nom": "œufs", "nomSingulier": "œuf" },
-    { "groupe": null, "quantite": 10, "unite": "g", "nom": "beurre" },
-    { "groupe": null, "quantite": 2, "unite": "c. à soupe", "nom": "crème fraîche" },
-    { "groupe": null, "quantite": 10, "unite": "g", "nom": "ciboulette" },
-    { "groupe": null, "quantite": 10, "unite": "g", "nom": "persil plat" },
-    { "groupe": null, "quantite": 5, "unite": "g", "nom": "cerfeuil ou estragon" },
-    { "groupe": null, "quantite": null, "unite": null, "nom": "sel" },
-    { "groupe": null, "quantite": null, "unite": null, "nom": "poivre" }
+    {
+      "groupe": null,
+      "quantite": 4,
+      "unite": null,
+      "nom": "œufs",
+      "nomSingulier": "œuf",
+      "image": "/images/photos/ingredient-oeufs.jpg"
+    },
+    {
+      "groupe": null,
+      "quantite": 10,
+      "unite": "g",
+      "nom": "beurre"
+    },
+    {
+      "groupe": null,
+      "quantite": 2,
+      "unite": "c. à soupe",
+      "nom": "crème fraîche"
+    },
+    {
+      "groupe": null,
+      "quantite": 10,
+      "unite": "g",
+      "nom": "ciboulette",
+      "image": "/images/photos/ingredient-fines-herbes.jpg"
+    },
+    {
+      "groupe": null,
+      "quantite": 10,
+      "unite": "g",
+      "nom": "persil plat"
+    },
+    {
+      "groupe": null,
+      "quantite": 5,
+      "unite": "g",
+      "nom": "cerfeuil ou estragon"
+    },
+    {
+      "groupe": null,
+      "quantite": null,
+      "unite": null,
+      "nom": "sel"
+    },
+    {
+      "groupe": null,
+      "quantite": null,
+      "unite": null,
+      "nom": "poivre"
+    }
   ],
   "etapes": [
     {
@@ -36,7 +79,10 @@
       "texte": "Battre à la fourchette juste assez pour mélanger blancs et jaunes, sans faire mousser.",
       "dureeMinutes": 1
     },
-    { "texte": "Incorporer les trois quarts des herbes aux œufs battus.", "dureeMinutes": null },
+    {
+      "texte": "Incorporer les trois quarts des herbes aux œufs battus.",
+      "dureeMinutes": null
+    },
     {
       "texte": "Faire fondre le beurre dans la poêle à feu moyen jusqu'à ce qu'il mousse sans colorer.",
       "dureeMinutes": 1
@@ -50,7 +96,10 @@
       "texte": "Quand le dessus est encore légèrement baveux, plier l'omelette en deux et la faire glisser sur l'assiette.",
       "dureeMinutes": null
     },
-    { "texte": "Parsemer du reste d'herbes et servir aussitôt.", "dureeMinutes": null }
+    {
+      "texte": "Parsemer du reste d'herbes et servir aussitôt.",
+      "dureeMinutes": null
+    }
   ],
   "astuces": [
     "Retirez la poêle du feu quand le centre est encore baveux : l'omelette finit de cuire avec sa propre chaleur.",

@@ -1,7 +1,7 @@
 {
   "slug": "poulet-roti-pommes-de-terre",
   "titre": "Poulet rôti et pommes de terre au four",
-  "description": "Le grand classique du dimanche : un poulet à la peau croustillante et des pommes de terre fondantes, cuits ensemble dans le même plat.",
+  "description": "Le poulet du dimanche, peau dorée et pommes de terre fondantes cuites dans le jus.",
   "categorie": "Plat",
   "difficulte": "Moyen",
   "cout": "€€",
@@ -9,8 +9,8 @@
   "tempsPreparation": 15,
   "tempsCuisson": 60,
   "tempsRepos": 10,
-  "image": "/images/poulet-roti-pommes-de-terre.svg",
-  "imageAlt": "Poulet rôti doré entouré de pommes de terre grenaille et de branches de thym dans un plat",
+  "image": "/images/photos/poulet-roti.jpg",
+  "imageAlt": "Poulet rôti à la peau dorée dans un plat, entouré de pommes de terre grenaille rôties, d'ail, de thym et de citron",
   "couleur": "#C2410C",
   "tags": ["dimanche", "four", "familial"],
   "ustensiles": [
@@ -25,9 +25,15 @@
       "quantite": 1,
       "unite": null,
       "nom": "poulets fermiers (environ 1,5 kg)",
-      "nomSingulier": "poulet fermier (environ 1,5 kg)"
+      "nomSingulier": "poulet fermier (environ 1,5 kg)",
+      "image": "/images/photos/ingredient-poulet.jpg"
     },
-    { "groupe": "Pour le poulet", "quantite": 30, "unite": "g", "nom": "beurre mou" },
+    {
+      "groupe": "Pour le poulet",
+      "quantite": 30,
+      "unite": "g",
+      "nom": "beurre mou"
+    },
     {
       "groupe": "Pour le poulet",
       "quantite": 1,
@@ -49,12 +55,18 @@
       "nom": "branches de thym",
       "nomSingulier": "branche de thym"
     },
-    { "groupe": "Pour le poulet", "quantite": null, "unite": null, "nom": "sel et poivre" },
+    {
+      "groupe": "Pour le poulet",
+      "quantite": null,
+      "unite": null,
+      "nom": "sel et poivre"
+    },
     {
       "groupe": "Pour les pommes de terre",
       "quantite": 800,
       "unite": "g",
-      "nom": "pommes de terre grenaille"
+      "nom": "pommes de terre grenaille",
+      "image": "/images/photos/ingredient-pommes-de-terre.jpg"
     },
     {
       "groupe": "Pour les pommes de terre",

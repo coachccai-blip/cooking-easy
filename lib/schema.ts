@@ -14,6 +14,8 @@ export const ingredientSchema = z.object({
   nom: z.string().min(1),
   /** Forme utilisée quand la quantité est ≤ 1, ex. « œuf ». Facultatif. */
   nomSingulier: z.string().min(1).optional(),
+  /** Photo de l'ingrédient (facultative), ex. « /images/photos/ingredient-oeufs.jpg ». */
+  image: z.string().min(1).optional(),
 });
 
 export const etapeSchema = z.object({
@@ -22,6 +24,9 @@ export const etapeSchema = z.object({
   dureeMinutes: z.number().positive().nullable(),
   /** `true` si la durée est une attente (cuisson, repos) : affiche un minuteur. */
   minuteur: z.boolean().optional(),
+  /** Photo illustrant l'étape (facultative) et son texte alternatif. */
+  image: z.string().min(1).optional(),
+  imageAlt: z.string().min(1).optional(),
 });
 
 export const recetteSchema = z.object({

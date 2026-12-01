@@ -39,7 +39,7 @@ Autres commandes :
 ## Ajouter une recette
 
 1. Créez `content/recettes/<slug>.json` (le nom du fichier doit être égal au `slug`). Partez d'un fichier existant.
-2. Ajoutez son image dans `public/images/` et indiquez son chemin dans `image` (ex. `/images/<slug>.jpg`), avec un texte alternatif dans `imageAlt`.
+2. Déposez la photo du plat dans `assets/photos/` (PNG ou JPEG, 4:3 conseillé, ex. `mon-plat.png`) et indiquez dans `image` le chemin `/images/photos/mon-plat.jpg`, avec un texte alternatif dans `imageAlt`. Une photo d'ingrédient se déclare de la même façon dans le champ `image` de l'ingrédient (et une photo d'étape dans `image` / `imageAlt` de l'étape).
 3. C'est tout : la recette apparaît sur l'accueil et sa page est générée au prochain build. Aucun code à modifier.
 
 Le build échoue avec un message clair si un champ obligatoire manque ou est mal formé (validation Zod, voir `lib/schema.ts`).
@@ -59,9 +59,10 @@ app/                 pages (accueil, recettes/[slug], a-propos, 404)
 components/          CarteRecette, Filtres, ListeIngredients, ListeEtapes, SelecteurPortions, Minuteur…
 content/recettes/    une recette par fichier JSON
 lib/                 schéma Zod, chargement des recettes, fonctions pures (portions, filtres)
-public/              logo, images des plats
+public/              logo (les photos web y sont générées)
 tests/               tests Vitest
-assets/              logo source en haute définition
+assets/              logo et photos originales en haute définition
+scripts/             optimisation des photos
 ```
 
 ## Déploiement sur GitHub Pages
@@ -74,6 +75,11 @@ Le site est alors publié sur `https://<compte>.github.io/cooking-easy/`. Le pr�
 
 Le site fonctionne aussi tel quel sur Vercel ou Netlify (`npm run build`, dossier de sortie `out`).
 
-## Images
+## Photos
 
-Les visuels des plats sont des illustrations de remplacement (SVG) aux couleurs du logo. Pour utiliser de vraies photos, déposez-les dans `public/images/` et mettez à jour le champ `image` des recettes.
+Les photos originales (haute définition) sont dans `assets/photos/`. Avant `npm run dev` et `npm run build`, le script `scripts/optimiser-photos.mjs` (sharp) génère automatiquement dans `public/images/photos/` (non versionné) :
+
+- `nom-160.webp` et `nom-480.webp` pour l'affichage (vignettes de 5 à 30 Ko) ;
+- `nom.jpg` en 1 200 px pour le partage sur les réseaux sociaux et les données structurées.
+
+Pour régénérer à la main : `npm run photos`.
